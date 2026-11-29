@@ -19,7 +19,7 @@ $$\Gamma(z) = \int_0^\infty t^{z-1}e^{-t}dt\,.$$
 
 ## Local Image
 
-![](hello-world/wechat_pay.jpg)
+![](./wechat_pay.jpg)
 
 ## Create a new post
 

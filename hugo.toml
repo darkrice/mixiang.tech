@@ -48,7 +48,7 @@ enableEmoji = true
     url = "/categories/"
     title = ""
   [[menu.main]]
-    weight = 3
+    weight = 4
     identifier = "about"
     pre = ""
     post = ""
@@ -71,7 +71,20 @@ enableEmoji = true
   # 网站描述, 用于 RSS, SEO, Open Graph 和 Twitter Cards
   description = "Mixion's Blog"
   # 页面没有图片时用于 Open Graph 和 Twitter Cards 的默认图片 (位于 "static/" 或 "assets/" 下的路径, 或者 URL)
-  images = []
+  images = [
+    "/images/geometric-infinity-math.svg",
+    "/images/geometric-it-technician.svg",
+    "/images/geometric-marigold.svg",
+    "/images/geometric-martini.svg",
+    "/images/geometric-medal-gold.svg",
+    "/images/geometric-microscope-science.svg",
+    "/images/geometric-molecule-structure.svg",
+    "/images/geometric-mountain-peak.svg",
+    "/images/geometric-neon-sign-scifi.svg",
+    "/images/geometric-neurology.svg",
+    "/images/geometric-new-year-countdown.svg",
+    "/images/geometric-open-book.svg"
+    ]
 
   # 作者配置
   [params.author]
@@ -198,7 +211,8 @@ enableEmoji = true
       # Gravatar 邮箱，用于优先在主页显示的头像
       gravatarEmail = ""
       # 主页显示头像的 URL
-      avatarURL = "https://cdn-img.gitcode.com/ac/ad/429928886296ac95a7d6e6177b8b25234a5e84e00cfce28ecbb24f5e61c58329.png"
+      #avatarURL = "https://cdn-img.gitcode.com/ac/ad/429928886296ac95a7d6e6177b8b25234a5e84e00cfce28ecbb24f5e61c58329.png"
+      avatarURL = "/images/logo/mixion-avatar.svg"
       # LoveIt 更改 | 0.2.7 主页显示的网站标题 (支持 HTML 格式)
       title = "MIXION"
       # 主页显示的网站副标题 (允许 HTML 格式)
