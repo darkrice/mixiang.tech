@@ -72,18 +72,18 @@ enableEmoji = true
   description = "Mixion's Blog"
   # 页面没有图片时用于 Open Graph 和 Twitter Cards 的默认图片 (位于 "static/" 或 "assets/" 下的路径, 或者 URL)
   images = [
-    "/images/geometric-infinity-math.svg",
-    "/images/geometric-it-technician.svg",
-    "/images/geometric-marigold.svg",
-    "/images/geometric-martini.svg",
-    "/images/geometric-medal-gold.svg",
-    "/images/geometric-microscope-science.svg",
-    "/images/geometric-molecule-structure.svg",
-    "/images/geometric-mountain-peak.svg",
-    "/images/geometric-neon-sign-scifi.svg",
-    "/images/geometric-neurology.svg",
-    "/images/geometric-new-year-countdown.svg",
-    "/images/geometric-open-book.svg"
+    "/images/feature/ai-01.svg",
+    "/images/feature/ai-02.svg",
+    "/images/feature/ai-03.svg",
+    "/images/feature/analyze-01.svg",
+    "/images/feature/book-01.svg",
+    "/images/feature/coding-01.svg",
+    "/images/feature/database-01.svg",
+    "/images/feature/linux-01.svg",
+    "/images/feature/network-02.svg",
+    "/images/feature/robot-01.svg",
+    "/images/feature/server-02.svg",
+    "/images/feature/tools-01.svg"
     ]
 
   # 作者配置
