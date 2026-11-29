@@ -21,3 +21,23 @@ header {
     }
   }
 }
+
+// Featured image: render at 50% of the theme default.
+// Single page (.featured-image): theme renders img at width:100% of the
+// content column; cap at 50% and keep it centered.
+.single .featured-image {
+  img,
+  img.lazyloaded {
+    width: 50%;
+    max-width: 50%;
+  }
+}
+
+// Summary/list preview (.featured-image-preview): theme renders a full-width
+// box with a 30% padding-top (fixed 10:3 aspect). Shrink the whole box to
+// 50% and keep it centered; specificity matches the theme rule it overrides.
+.home[data-home=posts] .summary .featured-image-preview,
+.single .featured-image-preview {
+  width: 80%;
+  margin-inline: auto;
+}
