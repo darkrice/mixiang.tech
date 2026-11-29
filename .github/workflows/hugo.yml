@@ -1,0 +1,66 @@
+name: Deploy Hugo site to Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.170.1
+      DEPLOY_REPO: git@github.com:darkrice/darkrice.github.io.git
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - name: Setup Hugo and Dart Sass
+        run: |
+          cd /tmp
+          curl -sSfL -o hugo.tar.gz \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_Linux-64bit.tar.gz"
+          tar -xzf hugo.tar.gz hugo
+          install -m 0755 hugo /usr/local/bin/hugo
+          # Hugo 0.170 removed libsass; css.Sass (dartsass) needs a native
+          # dart-sass binary in PATH (npm's JS sass does not speak the
+          # embedded protocol hugo requires). Install the standalone build.
+          curl -sSfL -o dartsass.tar.gz "https://github.com/sass/dart-sass/releases/download/1.108.2/dart-sass-1.108.2-linux-x64.tar.gz"
+          # the tarball's sass is a wrapper needing src/dart + src/sass.snapshot
+          # next to it, so install the whole directory and symlink the wrapper
+          mkdir -p /opt/dart-sass
+          tar -xzf dartsass.tar.gz -C /opt/dart-sass --strip-components=1
+          ln -sf /opt/dart-sass/sass /usr/local/bin/sass
+          hugo version
+          sass --version
+          hugo env | grep -m1 dart-sass || { echo "::error::hugo does not see dart-sass"; exit 1; }
+
+      - name: Build
+        run: |
+          set -o pipefail
+          hugo --gc --minify 2>&1 | tee /tmp/hugo.log | tail -5 || {
+            grep -m3 -iE "error" /tmp/hugo.log | while IFS= read -r l; do echo "::error::${l:0:400}"; done
+            exit 1
+          }
+
+      - name: Deploy to darkrice.github.io (replaces hexo output)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.DEPLOY_KEY }}
+          external_repository: darkrice/darkrice.github.io
+          publish_branch: master
+          publish_dir: ./public
+          keep_files: false
+          force_orphan: true
+          commit_message: ${{ github.event.head_commit.message }}
+          user_name: darkrice
+          user_email: darkrice@163.com
