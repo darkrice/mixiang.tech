@@ -1,0 +1,23 @@
+// ==============================
+// Custom style
+// 自定义样式
+// ==============================
+
+// Header logo: swap between light/dark variants with the site theme.
+// body[theme=dark] is set by LoveIt's theme switcher (manual + auto).
+// 默认显示浅色版 logo，暗色主题下显示深色版。
+header {
+  .logo.logo-dark {
+    display: none;
+  }
+
+  [theme=dark] & {
+    .logo.logo-light {
+      display: none;
+    }
+
+    .logo.logo-dark {
+      display: inline-block;
+    }
+  }
+}
