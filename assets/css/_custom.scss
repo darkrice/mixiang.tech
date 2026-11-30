@@ -53,7 +53,7 @@ header {
     border-top: 3px solid #990F3D; // 亮色: 酒红
 
     [theme=dark] & {
-      border-top-color: #55bde2; // 暗色: 蓝
+      border-top: 3px solid  #55bde2; // 暗色: 蓝
     }
   }
 }
