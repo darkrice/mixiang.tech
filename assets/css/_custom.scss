@@ -80,3 +80,42 @@ header {
     }
   }
 }
+
+// 背景: 全站几何动画背景 (static/images/bg.svg, 带 SMIL 动画)
+// 浅色/深色主题共用; 文字容器保持纯色背景保证可读性
+body {
+  background-image: url("/images/bg.svg");
+  background-attachment: fixed;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  &[theme=dark] {
+    // 深色主题压暗背景, 降低彩色几何元素的亮度干扰
+    background-image: linear-gradient(rgba(41, 42, 45, .88), rgba(41, 42, 45, .88)),
+                      url("/images/bg.svg");
+  }
+}
+
+// 阅读区域保持不透明, 正文可读性优先
+.single .content,
+.single .post-meta,
+.single .post-footer,
+.single .related-posts,
+.summary {
+  background-color: rgba(255, 255, 255, .92);
+  border-radius: .5rem;
+  padding: 1rem 1.25rem;
+  margin-inline: -1.25rem;
+
+  [theme=dark] & {
+    background-color: rgba(33, 34, 36, .92);
+  }
+}
+
+// 动画背景 + 动效减弱偏好: 停用 SVG 动画对性能与眩晕不适更友好
+@media (prefers-reduced-motion: reduce) {
+  body {
+    background-attachment: auto;
+  }
+}

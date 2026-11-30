@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 732" role="img" aria-label="工业 Agent Harness 全景图">
+  <rect x="0.5" y="0.5" width="999" height="731" rx="8" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#59636e"/>
+    </marker>
+  </defs>
+
+  <!-- ══ 顶部横条：信任梯与评测（P6） ══ -->
+  <text x="30" y="34" font-size="13" font-weight="bold" fill="#1f2328">信任梯与评测（上线通道）</text>
+  <rect x="210" y="20" width="26" height="17" rx="3" fill="none" stroke="#0969da"/>
+  <text x="223" y="32.5" font-size="10.5" text-anchor="middle" fill="#0969da">P6</text>
+  <text x="30" y="56" font-size="10.5" fill="#59636e">每级晋升 =</text>
+  <text x="30" y="68" font-size="10.5" fill="#59636e">上一级审计轨迹为据</text>
+  <rect x="175" y="50" width="150" height="40" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="250" y="74" font-size="12" text-anchor="middle" fill="#1f2328">数字孪生</text>
+  <rect x="355" y="50" width="150" height="40" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="430" y="74" font-size="12" text-anchor="middle" fill="#1f2328">shadow 影子</text>
+  <rect x="535" y="50" width="150" height="40" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="610" y="74" font-size="12" text-anchor="middle" fill="#1f2328">advisory 建议态</text>
+  <rect x="715" y="50" width="150" height="40" rx="4" fill="#f6f8fa" stroke="#0969da"/>
+  <text x="790" y="74" font-size="12" text-anchor="middle" fill="#1f2328">guarded 闭环</text>
+  <line x1="327" y1="70" x2="351" y2="70" stroke="#1f2328" marker-end="url(#arr)"/>
+  <line x1="507" y1="70" x2="531" y2="70" stroke="#1f2328" marker-end="url(#arr)"/>
+  <line x1="687" y1="70" x2="711" y2="70" stroke="#1f2328" marker-end="url(#arr)"/>
+  <text x="30" y="110" font-size="10.5" fill="#59636e">红队：NRT-Bench 多轮自适应 + Crestline 四配置对照（注入六族、正常会话对照计误拒率）　实证锚点：Yokogawa 五年信任梯 / ECMWF AIFS 与物理模式并行生产</text>
+
+  <!-- ══ 左翼：数据与上下文面 ══ -->
+  <text x="30" y="148" font-size="13" font-weight="bold" fill="#1f2328">数据与上下文面</text>
+  <rect x="30" y="160" width="220" height="110" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="216" y="166" width="26" height="17" rx="3" fill="none" stroke="#0969da"/>
+  <text x="229" y="178.5" font-size="10.5" text-anchor="middle" fill="#0969da">P1</text>
+  <text x="38" y="180" font-size="12" font-weight="bold" fill="#1f2328">NOA 第二通道（NAMUR）</text>
+  <rect x="38" y="188" width="204" height="32" rx="3" fill="none" stroke="#d0d7de"/>
+  <text x="46" y="202" font-size="10.5" fill="#1f2328">CPC 区 · 核心过程控制</text>
+  <text x="46" y="214" font-size="10.5" fill="#1f2328">（agent 禁入，LLM 不进回路）</text>
+  <line x1="85" y1="222" x2="85" y2="236" stroke="#1f2328" marker-end="url(#arr)"/>
+  <text x="95" y="233" font-size="10" fill="#59636e">并行读取 · 数据外流慷慨</text>
+  <rect x="38" y="240" width="204" height="28" rx="3" fill="none" stroke="#d0d7de"/>
+  <text x="46" y="254" font-size="10.5" fill="#1f2328">M+O 区 · 监测+优化（agent 所在）</text>
+  <text x="46" y="265" font-size="10.5" fill="#1f2328">读并行总线；写意图走 VoR</text>
+
+  <rect x="30" y="282" width="220" height="62" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="38" y="298" font-size="10.5" fill="#1f2328">OPC UA 类型目录 · "永不发明"</text>
+  <text x="38" y="310" font-size="10.5" fill="#1f2328">430+ companion specs</text>
+  <text x="38" y="322" font-size="10.5" fill="#1f2328">（OPC F 2026-04 官方 AI-ready：</text>
+  <text x="38" y="334" font-size="10.5" fill="#1f2328">RAG/MCP/REST——对象词汇供给）</text>
+  <line x1="140" y1="346" x2="140" y2="352" stroke="#1f2328" marker-end="url(#arr)"/>
+
+  <rect x="30" y="356" width="220" height="40" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="38" y="372" font-size="10.5" fill="#1f2328">告警门控与聚合（ISA-18.2 语义）</text>
+  <text x="38" y="384" font-size="10.5" fill="#1f2328">报警先进聚合防刷屏；错误轨迹保留</text>
+  <line x1="140" y1="398" x2="140" y2="404" stroke="#1f2328" marker-end="url(#arr)"/>
+
+  <rect x="30" y="408" width="220" height="98" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="216" y="414" width="26" height="17" rx="3" fill="none" stroke="#0969da"/>
+  <text x="229" y="426.5" font-size="10.5" text-anchor="middle" fill="#0969da">P5</text>
+  <text x="38" y="426" font-size="11.5" font-weight="bold" fill="#1f2328">三层上下文装配</text>
+  <rect x="38" y="432" width="204" height="22" rx="3" fill="none" stroke="#d0d7de"/>
+  <text x="46" y="447" font-size="10.5" fill="#1f2328">机理模型（守恒/动力学事实）</text>
+  <rect x="38" y="458" width="204" height="22" rx="3" fill="none" stroke="#d0d7de"/>
+  <text x="46" y="473" font-size="10.5" fill="#1f2328">规则库（SOP/规程硬约束）</text>
+  <rect x="38" y="484" width="204" height="22" rx="3" fill="none" stroke="#d0d7de"/>
+  <text x="46" y="499" font-size="10.5" fill="#1f2328">门控后遥测摘要 + 报警史/维修史</text>
+
+  <rect x="30" y="518" width="220" height="48" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="38" y="534" font-size="10.5" fill="#1f2328">交接班组织记忆（结构化交接文件）</text>
+  <text x="38" y="546" font-size="10.5" fill="#1f2328">携带：状态/待办/风险/已排除假设</text>
+  <text x="38" y="558" font-size="10.5" fill="#1f2328">组织记忆优先于参数记忆</text>
+
+  <!-- 左右翼之间的跨区流 -->
+  <line x1="250" y1="254" x2="282" y2="290" stroke="#0969da" stroke-dasharray="4 3" marker-end="url(#arrA)"/>
+  <text x="265" y="230" font-size="10" fill="#0969da" transform="rotate(-90 265 230)">写意图→VoR</text>
+  <line x1="250" y1="445" x2="283" y2="208" stroke="#1f2328" marker-end="url(#arr)"/>
+  <text x="266" y="350" font-size="10" fill="#59636e" transform="rotate(-90 266 350)">上下文装配</text>
+
+  <!-- ══ 中央：四层安全架构 ══ -->
+  <text x="285" y="142" font-size="13" font-weight="bold" fill="#1f2328">四层安全架构</text>
+  <text x="285" y="157" font-size="10.5" fill="#59636e">LLM 提议 → 确定性裁决 → 人批准 → 确定性执行</text>
+
+  <rect x="285" y="170" width="370" height="92" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="563" y="180" width="26" height="17" rx="3" fill="none" stroke="#0969da"/>
+  <text x="576" y="192.5" font-size="10.5" text-anchor="middle" fill="#0969da">P2</text>
+  <rect x="595" y="180" width="26" height="17" rx="3" fill="none" stroke="#0969da"/>
+  <text x="608" y="192.5" font-size="10.5" text-anchor="middle" fill="#0969da">P4</text>
+  <rect x="627" y="180" width="26" height="17" rx="3" fill="none" stroke="#0969da"/>
+  <text x="640" y="192.5" font-size="10.5" text-anchor="middle" fill="#0969da">P7</text>
+  <text x="293" y="200" font-size="12" font-weight="bold" fill="#1f2328">L1 建议层 · LLM 提议</text>
+  <text x="293" y="216" font-size="10.5" fill="#59636e">诊断/规划/建议（延迟 500-5000ms）· 绝不承担控制职能</text>
+  <text x="293" y="231" font-size="11" fill="#1f2328">工具面三级 profile（observe/operator/full）</text>
+  <text x="293" y="245" font-size="11" fill="#1f2328">动作契约枚举：advisory / 工单建议 / setpoint 直写三级</text>
+  <text x="293" y="259" font-size="10" fill="#1f2328">直接操纵不可表示 · 防火墙：模型只产意图，harness 代理执行，子代理单层委托</text>
+
+  <line x1="470" y1="262" x2="470" y2="270" stroke="#1f2328" marker-end="url(#arr)"/>
+
+  <rect x="285" y="274" width="370" height="98" rx="4" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5"/>
+  <rect x="621" y="282" width="26" height="17" rx="3" fill="none" stroke="#0969da"/>
+  <text x="634" y="294.5" font-size="10.5" text-anchor="middle" fill="#0969da">P3</text>
+  <text x="293" y="302" font-size="12" font-weight="bold" fill="#1f2328">L2 确定性夹层 · 双验证器（硬代码，禁 LLM 实现防御）</text>
+  <text x="293" y="318" font-size="11" fill="#1f2328">Vstatic：量程/allowlist/速率——毫秒级纯代码，可单测</text>
+  <text x="293" y="332" font-size="11" fill="#1f2328">Vshadow：前向仿真 veto（数字孪生/机理模型，分钟-小时级）</text>
+  <text x="293" y="346" font-size="11" fill="#1f2328">单次修订制：失败给一次修订，复败即终止 episode</text>
+  <text x="293" y="360" font-size="11" fill="#1f2328">铁律双实验证据：NRT-Bench + Crestline（详见八原则文档）</text>
+
+  <line x1="470" y1="372" x2="470" y2="382" stroke="#1f2328" marker-end="url(#arr)"/>
+
+  <rect x="285" y="386" width="370" height="66" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="293" y="406" font-size="12" font-weight="bold" fill="#1f2328">L3 批准层 · 人/组织门</text>
+  <text x="293" y="422" font-size="11" fill="#1f2328">高影响动作强制人工确认；工单/操作票为合规载体</text>
+  <text x="293" y="436" font-size="11" fill="#1f2328">VoR 五件套：allowlist/包络/速率/审批/状态回传</text>
+  <text x="293" y="448" font-size="11" fill="#1f2328">审批控制面无商业供给（MRTR/Tasks 仅暂停原语）→ 自建</text>
+
+  <line x1="470" y1="452" x2="470" y2="462" stroke="#1f2328" marker-end="url(#arr)"/>
+
+  <rect x="285" y="466" width="370" height="90" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="293" y="486" font-size="12" font-weight="bold" fill="#1f2328">L4 执行层 · 确定性系统</text>
+  <text x="293" y="502" font-size="11" fill="#1f2328">DCS / APC / 规则引擎以既有机制执行</text>
+  <text x="293" y="514" font-size="11" fill="#1f2328">agent 永不直接持有执行器句柄</text>
+  <text x="293" y="528" font-size="11" fill="#1f2328">批准动作由 CPC 域授权方执行</text>
+  <rect x="520" y="478" width="127" height="68" rx="4" fill="none" stroke="#cf222e" stroke-width="1.5"/>
+  <text x="528" y="494" font-size="11.5" font-weight="bold" fill="#cf222e">SIS 禁触区</text>
+  <text x="528" y="507" font-size="10.5" fill="#cf222e">IEC 61511 功能安全</text>
+  <text x="528" y="519" font-size="10.5" fill="#cf222e">传感/逻辑器/最终元件</text>
+  <text x="528" y="531" font-size="10.5" fill="#cf222e">agent 绝对禁触</text>
+
+  <!-- ══ 供给边界线 ══ -->
+  <line x1="672" y1="156" x2="672" y2="556" stroke="#59636e" stroke-dasharray="5 4"/>
+  <text x="666" y="356" font-size="10" fill="#59636e" transform="rotate(-90 666 356)">供给边界——三线止步 L2/L3</text>
+
+  <!-- ══ 右翼：三技术支撑面 ══ -->
+  <text x="685" y="148" font-size="13" font-weight="bold" fill="#1f2328">三技术支撑面</text>
+  <text x="812" y="148" font-size="10.5" fill="#59636e">（供给边界内）</text>
+  <rect x="685" y="160" width="285" height="104" rx="4" fill="#f6f8fa" stroke="#8250df"/>
+  <text x="693" y="178" font-size="12" font-weight="bold" fill="#1f2328">语义面 · 工业本体（O）</text>
+  <text x="870" y="178" font-size="10" fill="#59636e">强支撑 P2/P4/P5</text>
+  <text x="693" y="196" font-size="10.5" fill="#1f2328">L1 动作/对象词汇：430+ companion specs</text>
+  <text x="693" y="208" font-size="10.5" fill="#1f2328">（OPC F 2026-04 官方 AI-ready：RAG/MCP/REST）</text>
+  <text x="693" y="222" font-size="10.5" fill="#1f2328">L2 校验词汇：SHACL 非递归片段 + QUDT 量纲</text>
+  <text x="693" y="236" font-size="10.5" fill="#1f2328">校验分工：开发期全校验 + runtime 增量校验</text>
+  <text x="693" y="250" font-size="10.5" fill="#1f2328">动作面锚定参照：Palantir action type</text>
+
+  <rect x="685" y="278" width="285" height="126" rx="4" fill="#f6f8fa" stroke="#bf8700"/>
+  <text x="693" y="296" font-size="12" font-weight="bold" fill="#1f2328">执法面 · Agent 网关（G）｜L3.5</text>
+  <text x="880" y="296" font-size="10" fill="#59636e">部分支撑</text>
+  <text x="693" y="314" font-size="10.5" fill="#1f2328">L2 静态校验执行：Cedar/CEL/JSON Schema</text>
+  <text x="693" y="326" font-size="10.5" fill="#1f2328">（硬代码、FailClosed）；与 LLM 审查层显性分野</text>
+  <text x="693" y="340" font-size="10.5" fill="#1f2328">L3 暂停原语：MRTR（秒-分）/ Tasks（时-天）</text>
+  <text x="693" y="354" font-size="10.5" fill="#1f2328">VoR 五件套：速率+工具 allowlist 现成；参数</text>
+  <text x="693" y="366" font-size="10.5" fill="#1f2328">allowlist+状态回传半现成；量程包络+审批自建</text>
+  <text x="693" y="384" font-size="10.5" fill="#1f2328">新攻击面：凭据聚合（KEV）→ 入 P8 watchdog</text>
+
+  <rect x="685" y="418" width="285" height="88" rx="4" fill="#f6f8fa" stroke="#1a7f37"/>
+  <text x="693" y="436" font-size="12" font-weight="bold" fill="#1f2328">算力面 · 超智融合（H）</text>
+  <text x="880" y="436" font-size="10" fill="#59636e">部分支撑（弱）</text>
+  <text x="693" y="454" font-size="10.5" fill="#1f2328">Vshadow 仿真底座：商城化 CAE + ROM/代理模型加速</text>
+  <text x="693" y="466" font-size="10.5" fill="#1f2328">（6h 仿真→分钟级，per-action veto 经济学成立）</text>
+  <text x="693" y="480" font-size="10.5" fill="#1f2328">机理层算力实证：气象 AIFS + IFS 并行生产</text>
+  <text x="693" y="494" font-size="10.5" fill="#1f2328">制造现场零交集——价值在信任梯实例等证据供给</text>
+
+  <rect x="685" y="520" width="285" height="44" rx="4" fill="none" stroke="#cf222e"/>
+  <text x="693" y="536" font-size="11" font-weight="bold" fill="#1f2328">供给边界外 · 必须自建（行业 harness 剩余领地）</text>
+  <text x="693" y="550" font-size="10" fill="#1f2328">审批控制面 / 信任梯执行与审计 / 降级设计 / SIS 物理边界</text>
+
+  <!-- ══ 底部横条：合规与降级（P8） ══ -->
+  <text x="30" y="584" font-size="13" font-weight="bold" fill="#1f2328">合规与降级</text>
+  <rect x="128" y="570" width="26" height="17" rx="3" fill="none" stroke="#0969da"/>
+  <text x="141" y="582.5" font-size="10.5" text-anchor="middle" fill="#0969da">P8</text>
+  <rect x="30" y="598" width="218" height="66" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="38" y="616" font-size="11.5" font-weight="bold" fill="#1f2328">assurance case 论证链</text>
+  <text x="38" y="632" font-size="10.5" fill="#1f2328">危害识别（HAZOP 扩展到 AI 行为）</text>
+  <text x="38" y="644" font-size="10.5" fill="#1f2328">逐危害论证链 → trace 证据</text>
+  <text x="38" y="656" font-size="10.5" fill="#1f2328">衔接 ISO/IEC TR 5469</text>
+  <rect x="270" y="598" width="218" height="66" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="278" y="616" font-size="11.5" font-weight="bold" fill="#1f2328">四段 trace 全留痕</text>
+  <text x="278" y="632" font-size="10.5" fill="#1f2328">每动作：提议/校验/批准/执行</text>
+  <text x="278" y="644" font-size="10.5" fill="#1f2328">谁提议/校验了什么/依据哪条限值</text>
+  <text x="278" y="656" font-size="10.5" fill="#1f2328">事故追溯与审计原料</text>
+  <rect x="510" y="598" width="218" height="66" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="518" y="616" font-size="11.5" font-weight="bold" fill="#1f2328">watchdog 探活清单</text>
+  <text x="518" y="632" font-size="10.5" fill="#1f2328">LLM 端点 + L3.5 网关</text>
+  <text x="518" y="644" font-size="10.5" fill="#1f2328">（FailClosed 网关挂=工具全断）</text>
+  <text x="518" y="656" font-size="10.5" fill="#1f2328">探活器在 agent 进程之外</text>
+  <rect x="750" y="598" width="218" height="66" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="758" y="616" font-size="11.5" font-weight="bold" fill="#1f2328">降级路径先行</text>
+  <text x="758" y="632" font-size="10.5" fill="#1f2328">故障即切 SOP 检查表 / 规则库模式</text>
+  <text x="758" y="644" font-size="10.5" fill="#1f2328">（无 LLM 节点；规则库即降级态）</text>
+  <text x="758" y="656" font-size="10.5" fill="#1f2328">监管真空期以 assurance case 自证</text>
+  <line x1="470" y1="556" x2="470" y2="594" stroke="#59636e" stroke-dasharray="4 3" marker-end="url(#arrM)"/>
+  <text x="478" y="580" font-size="10" fill="#59636e">四段留痕</text>
+
+  <!-- ══ 图例 ══ -->
+  <text x="30" y="690" font-size="10.5" fill="#59636e">徽章＝八原则：P1 NOA 第二通道｜P2 动作面分级枚举｜P3 双验证器硬代码｜P4 工具面最小化·永不发明｜P5 三层上下文</text>
+  <text x="30" y="706" font-size="10.5" fill="#59636e">P6 信任梯+红队｜P7 防火墙双份｜P8 降级+assurance case｜线型：实线＝主流程，虚线＝跨区流/供给边界/trace</text>
+</svg>
