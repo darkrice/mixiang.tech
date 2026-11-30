@@ -57,3 +57,26 @@ header {
     }
   }
 }
+
+// 标题前竖线 (h2/h3 的 header-mark "|"): 字符加粗一倍, 颜色跟随主题色
+.single .content {
+  > h2 > .header-mark::before,
+  > h3 > .header-mark::before,
+  > h4 > .header-mark::before,
+  > h5 > .header-mark::before,
+  > h6 > .header-mark::before {
+    font-weight: 900;
+  }
+
+  // 引用块 (blockquote ">"): 浅色主题用浅灰边框 (深色主题保持原蓝),
+  // 左竖线粗细与 admonition (.25rem) 保持一致
+  blockquote {
+    border-left: .25rem solid #87878d;
+    background-color: rgba(135, 135, 141, .1);
+
+    [theme=dark] & {
+      border-left: .25rem solid $blockquote-color-dark;
+      background-color: rgba($blockquote-color-dark, .2);
+    }
+  }
+}
