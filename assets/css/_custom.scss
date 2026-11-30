@@ -28,8 +28,8 @@ header {
 .single .featured-image {
   img,
   img.lazyloaded {
-    width: 50%;
-    max-width: 50%;
+    width: 40%;
+    max-width: 40%;
   }
 }
 
@@ -38,6 +38,22 @@ header {
 // 50% and keep it centered; specificity matches the theme rule it overrides.
 .home[data-home=posts] .summary .featured-image-preview,
 .single .featured-image-preview {
-  width: 80%;
+  width: 55%;
   margin-inline: auto;
+}
+
+// hr: 居中短横线, 颜色跟随主题色
+// 浅色主题 = 酒红, 深色主题 = 蓝
+.single .content {
+  hr {
+    width: 4.8rem;
+    max-width: 80%;
+    margin: 2.5rem auto;
+    border: 0;
+    border-top: 3px solid #990F3D; // 亮色: 酒红
+
+    [theme=dark] & {
+      border-top-color: #55bde2; // 暗色: 蓝
+    }
+  }
 }

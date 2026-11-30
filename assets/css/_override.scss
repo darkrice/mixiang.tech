@@ -5,3 +5,17 @@
 
 // ========== Global ========== //
 
+// 主题色: 浅色主题用酒红, 深色主题保持蓝色
+// Light theme accent: wine red; dark theme keeps the theme's blue.
+$global-link-hover-color: #990F3D;
+
+$single-link-color: #990F3D;
+$single-link-color-dark: #55bde2; // 深色主题保持蓝色
+
+$pagination-link-color: #990F3D;
+$pagination-link-color-dark: #55bde2; // 深色主题保持蓝色
+
+$selection-color: rgba(153, 15, 61, 0.25);
+
+// 正文字体: 思源宋体 (Source Han Serif / Noto Serif CJK)
+$global-font-family: "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", SimSun, serif;
