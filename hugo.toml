@@ -24,7 +24,7 @@ enableEmoji = true
     weight = 1
     identifier = "posts"
     # 你可以在名称 (允许 HTML 格式) 之前添加其他信息, 例如图标
-    pre = ""
+    pre = '<i class="fa-solid fa-newspaper"></i> '
     # 你可以在名称 (允许 HTML 格式) 之后添加其他信息, 例如图标
     post = ""
     name = "文章"
@@ -34,7 +34,7 @@ enableEmoji = true
   [[menu.main]]
     weight = 2
     identifier = "tags"
-    pre = ""
+    pre = '<i class="fa-solid fa-tags"></i> '
     post = ""
     name = "标签"
     url = "/tags/"
@@ -42,7 +42,7 @@ enableEmoji = true
   [[menu.main]]
     weight = 3
     identifier = "categories"
-    pre = ""
+    pre = '<i class="fa-solid fa-folder"></i> '
     post = ""
     name = "分类"
     url = "/categories/"
@@ -50,7 +50,7 @@ enableEmoji = true
   [[menu.main]]
     weight = 4
     identifier = "about"
-    pre = ""
+    pre = '<i class="fa-solid fa-user"></i> '
     post = ""
     name = "关于"
     url = "/about/"
@@ -73,17 +73,12 @@ enableEmoji = true
   # 页面没有图片时用于 Open Graph 和 Twitter Cards 的默认图片 (位于 "static/" 或 "assets/" 下的路径, 或者 URL)
   images = [
     "/images/feature/ai-01.svg",
-    "/images/feature/ai-02.svg",
-    "/images/feature/ai-03.svg",
     "/images/feature/analyze-01.svg",
     "/images/feature/book-01.svg",
     "/images/feature/coding-01.svg",
     "/images/feature/database-01.svg",
     "/images/feature/linux-01.svg",
-    "/images/feature/network-02.svg",
-    "/images/feature/robot-01.svg",
-    "/images/feature/server-02.svg",
-    "/images/feature/tools-01.svg"
+    "/images/feature/robot-01.svg"
     ]
 
   # 作者配置
@@ -211,7 +206,6 @@ enableEmoji = true
       # Gravatar 邮箱，用于优先在主页显示的头像
       gravatarEmail = ""
       # 主页显示头像的 URL
-      #avatarURL = "https://cdn-img.gitcode.com/ac/ad/429928886296ac95a7d6e6177b8b25234a5e84e00cfce28ecbb24f5e61c58329.png"
       avatarURL = "/images/logo/mixion-avatar.svg"
       # LoveIt 更改 | 0.2.7 主页显示的网站标题 (支持 HTML 格式)
       title = "MIXION"
@@ -346,7 +340,7 @@ enableEmoji = true
       # 是否使用目录
       enable = true
       # LoveIt 新增 | 0.2.9 是否保持使用文章前面的静态目录
-      keepStatic = true
+      keepStatic = false
       # 是否使侧边目录自动折叠展开
       auto = true
     # LoveIt 新增 | 0.2.0 代码配置
@@ -354,7 +348,7 @@ enableEmoji = true
       # 是否显示代码块的复制按钮
       copy = true
       # 默认展开显示的代码行数
-      maxShownLines = 50
+      maxShownLines = 10
       # 读者可以通过代码块标题栏中的按钮切换
       wrap = true
     [params.page.code.render]
