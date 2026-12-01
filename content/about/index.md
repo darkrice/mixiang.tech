@@ -1,6 +1,6 @@
 ---
 title: "关于"
-subtitle: "ICT思潮！"
+subtitle: "觅巷寻踪"
 hiddenFromHomePage: true
 hiddenFromSearch: true
 ---

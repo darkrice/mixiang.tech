@@ -113,6 +113,38 @@ body {
   }
 }
 
+// 上下篇导航: 主题用 float 布局, 长标题在窄屏互相重叠/溢出背景卡片
+// 改为 flex + 单行省略, 保证始终留在卡片内
+.single .post-footer .post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+
+  &::before,
+  &::after {
+    content: none; // 撤销主题的 float clearfix
+  }
+
+  a.prev,
+  a.next {
+    float: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  a.prev {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  a.next {
+    flex: 0 1 auto;
+    min-width: 0;
+    text-align: right;
+  }
+}
+
 // 动画背景 + 动效减弱偏好: 停用 SVG 动画对性能与眩晕不适更友好
 @media (prefers-reduced-motion: reduce) {
   body {

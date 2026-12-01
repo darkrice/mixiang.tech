@@ -101,7 +101,7 @@ enableEmoji = true
       # 留空时, 暗色主题继续显示 logo
       logoDark = "/images/logo/logo-wordmark-dark.svg"
       # 标题名称
-      name = "觅巷寻踪"
+      name = "MiXion"
       # 你可以在名称 (允许 HTML 格式) 之前添加其他信息, 例如图标
       pre = ""
       # 你可以在名称 (允许 HTML 格式) 之后添加其他信息, 例如图标
@@ -208,7 +208,7 @@ enableEmoji = true
       # 主页显示头像的 URL
       avatarURL = "/images/logo/mixion-avatar.svg"
       # LoveIt 更改 | 0.2.7 主页显示的网站标题 (支持 HTML 格式)
-      title = "MIXION"
+      title = "觅巷寻踪"
       # 主页显示的网站副标题 (允许 HTML 格式)
       subtitle = "Keep thinking and Keep writing."
       # 是否为副标题显示打字机动画
