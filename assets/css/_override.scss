@@ -18,10 +18,10 @@ $pagination-link-color-dark: #55bde2; // 深色主题保持蓝色
 $selection-color: rgba(153, 15, 61, 0.25);
 
 // 正文字体: 思源宋体 (Source Han Serif / Noto Serif CJK)
-// $global-font-family: "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC",serif;
+$global-font-family: "Source Han Serif SC", "Noto Serif CJK SC",serif;
 
 // 正文字号: 默认 16px 调大一档
 $global-font-size: 16px;
 
 // 正文行距: 1.75 (无单位倍数, 随 17px 字号联动; 主题原为固定 1.5rem)
-$global-line-height: 1.75em;
+$global-line-height: 1.75rem;

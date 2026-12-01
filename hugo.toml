@@ -71,19 +71,11 @@ enableEmoji = true
   # 网站描述, 用于 RSS, SEO, Open Graph 和 Twitter Cards
   description = "Mixion's Blog"
   # 页面没有图片时用于 Open Graph 和 Twitter Cards 的默认图片 (位于 "static/" 或 "assets/" 下的路径, 或者 URL)
-  images = [
-    "/images/feature/ai-01.svg",
-    "/images/feature/analyze-01.svg",
-    "/images/feature/book-01.svg",
-    "/images/feature/coding-01.svg",
-    "/images/feature/database-01.svg",
-    "/images/feature/linux-01.svg",
-    "/images/feature/robot-01.svg"
-    ]
+  images = []
 
   # 作者配置
   [params.author]
-    name = "Shawn"
+    name = "Mi"
     email = ""
     link = ""
 
@@ -153,7 +145,7 @@ enableEmoji = true
     noFavicon = false
     # 更现代的 SVG 网站图标, 可替代旧的 .png 和 .ico 文件
     # 使用自带 prefers-color-scheme 媒体查询的 logo, 随浏览器系统明暗切换
-    svgFavicon = "/images/logo/logo.svg"
+    svgFavicon = "/images/logo/logo-wordmark-light.svg"
     # Android 浏览器主题色
     themeColor = "#ffffff"
     # Safari 图标颜色

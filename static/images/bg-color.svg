@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 64 512 256">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 64 512 256" fill="rgb(129, 201, 149)">
 
   <circle r="42.42" cx="239.79" cy="231.36" fill="rgb(244, 244, 244)" />
   <circle r="37.50" cx="117.38" cy="348.38" fill="rgb(238, 103, 92)" />

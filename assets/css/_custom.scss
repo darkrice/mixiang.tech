@@ -84,7 +84,7 @@ header {
 // 背景: 全站几何动画背景 (static/images/bg.svg, 带 SMIL 动画)
 // 浅色/深色主题共用; 文字容器保持纯色背景保证可读性
 body {
-  background-image: url("/images/bg-color.svg");
+  background-image: url("/images/bg-dark.svg");
   background-attachment: fixed;
   background-position: center center;
   background-size: cover;
@@ -93,7 +93,7 @@ body {
   &[theme=dark] {
     // 深色主题压暗背景, 降低彩色几何元素的亮度干扰
     background-image: linear-gradient(rgba(41, 42, 45, .88), rgba(41, 42, 45, .88)),
-                      url("/images/bg-color.svg");
+                      url("/images/bg-dark.svg");
   }
 }
 
@@ -142,6 +142,20 @@ body {
     flex: 0 1 auto;
     min-width: 0;
     text-align: right;
+  }
+}
+
+// 主页 profile 标题/副标题: 字号放大到主题默认的 2 倍
+// 主题: title 1.25rem(20px), subtitle 1rem(16px) → 2.5rem / 2rem
+.home .home-profile {
+  .home-title {
+    font-size: 2rem;
+    // font-family: 'Source Han Serif', serif;
+  }
+
+  .home-subtitle {
+    font-size: 1.5rem;
+    // font-family: 'Source Sans Serif', serif;
   }
 }
 
