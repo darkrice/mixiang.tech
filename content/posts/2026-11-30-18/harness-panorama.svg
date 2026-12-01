@@ -136,7 +136,7 @@
   <!-- ══ 右翼：三技术支撑面 ══ -->
   <text x="685" y="148" font-size="13" font-weight="bold" fill="#1f2328">三技术支撑面</text>
   <text x="812" y="148" font-size="10.5" fill="#59636e">（供给边界内）</text>
-  <rect x="685" y="160" width="285" height="104" rx="4" fill="#f6f8fa" stroke="#8250df"/>
+  <rect x="685" y="160" width="300" height="104" rx="4" fill="#f6f8fa" stroke="#8250df"/>
   <text x="693" y="178" font-size="12" font-weight="bold" fill="#1f2328">语义面 · 工业本体（O）</text>
   <text x="870" y="178" font-size="10" fill="#59636e">强支撑 P2/P4/P5</text>
   <text x="693" y="196" font-size="10.5" fill="#1f2328">L1 动作/对象词汇：430+ companion specs</text>
@@ -145,7 +145,7 @@
   <text x="693" y="236" font-size="10.5" fill="#1f2328">校验分工：开发期全校验 + runtime 增量校验</text>
   <text x="693" y="250" font-size="10.5" fill="#1f2328">动作面锚定参照：Palantir action type</text>
 
-  <rect x="685" y="278" width="285" height="126" rx="4" fill="#f6f8fa" stroke="#bf8700"/>
+  <rect x="685" y="278" width="300" height="126" rx="4" fill="#f6f8fa" stroke="#bf8700"/>
   <text x="693" y="296" font-size="12" font-weight="bold" fill="#1f2328">执法面 · Agent 网关（G）｜L3.5</text>
   <text x="880" y="296" font-size="10" fill="#59636e">部分支撑</text>
   <text x="693" y="314" font-size="10.5" fill="#1f2328">L2 静态校验执行：Cedar/CEL/JSON Schema</text>
@@ -155,17 +155,17 @@
   <text x="693" y="366" font-size="10.5" fill="#1f2328">allowlist+状态回传半现成；量程包络+审批自建</text>
   <text x="693" y="384" font-size="10.5" fill="#1f2328">新攻击面：凭据聚合（KEV）→ 入 P8 watchdog</text>
 
-  <rect x="685" y="418" width="285" height="88" rx="4" fill="#f6f8fa" stroke="#1a7f37"/>
+  <rect x="685" y="418" width="300" height="88" rx="4" fill="#f6f8fa" stroke="#1a7f37"/>
   <text x="693" y="436" font-size="12" font-weight="bold" fill="#1f2328">算力面 · 超智融合（H）</text>
   <text x="880" y="436" font-size="10" fill="#59636e">部分支撑（弱）</text>
   <text x="693" y="454" font-size="10.5" fill="#1f2328">Vshadow 仿真底座：商城化 CAE + ROM/代理模型加速</text>
   <text x="693" y="466" font-size="10.5" fill="#1f2328">（6h 仿真→分钟级，per-action veto 经济学成立）</text>
   <text x="693" y="480" font-size="10.5" fill="#1f2328">机理层算力实证：气象 AIFS + IFS 并行生产</text>
-  <text x="693" y="494" font-size="10.5" fill="#1f2328">制造现场零交集——价值在信任梯实例等证据供给</text>
+  <text x="693" y="494" font-size="10.5" fill="#1f2328">制造现场零交集——价值在分阶段授权实例等证据供给</text>
 
-  <rect x="685" y="520" width="285" height="44" rx="4" fill="none" stroke="#cf222e"/>
-  <text x="693" y="536" font-size="11" font-weight="bold" fill="#1f2328">供给边界外 · 必须自建（行业 harness 剩余领地）</text>
-  <text x="693" y="550" font-size="10" fill="#1f2328">审批控制面 / 信任梯执行与审计 / 降级设计 / SIS 物理边界</text>
+  <rect x="685" y="520" width="300" height="44" rx="4" fill="none" stroke="#cf222e"/>
+  <text x="693" y="536" font-size="11" font-weight="bold" fill="#1f2328">供给边界外 · 必须自建</text>
+  <text x="693" y="550" font-size="10" fill="#1f2328">审批控制面 / 分阶段授权执行与审计 / 降级设计 / SIS 物理边界</text>
 
   <!-- ══ 底部横条：合规与降级（P8） ══ -->
   <text x="30" y="584" font-size="13" font-weight="bold" fill="#1f2328">合规与降级</text>

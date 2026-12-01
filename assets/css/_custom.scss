@@ -84,7 +84,7 @@ header {
 // 背景: 全站几何动画背景 (static/images/bg.svg, 带 SMIL 动画)
 // 浅色/深色主题共用; 文字容器保持纯色背景保证可读性
 body {
-  background-image: url("/images/bg.svg");
+  background-image: url("/images/bg-light.svg");
   background-attachment: fixed;
   background-position: center center;
   background-size: cover;
@@ -93,7 +93,7 @@ body {
   &[theme=dark] {
     // 深色主题压暗背景, 降低彩色几何元素的亮度干扰
     background-image: linear-gradient(rgba(41, 42, 45, .88), rgba(41, 42, 45, .88)),
-                      url("/images/bg.svg");
+                      url("/images/bg-dark.svg");
   }
 }
 
