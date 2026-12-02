@@ -28,8 +28,8 @@ header {
 .single .featured-image {
   img,
   img.lazyloaded {
-    width: 35%;
-    max-width: 35%;
+    width: 30%;
+    max-width: 30%;
   }
 }
 
@@ -38,9 +38,16 @@ header {
 // 50% and keep it centered; specificity matches the theme rule it overrides.
 .home[data-home=posts] .summary .featured-image-preview,
 .single .featured-image-preview {
-  width: 55%;
+  width: 28%;
   margin-inline: auto;
 }
+
+// 文章标题: 首页摘要卡片与 posts 详情页的 single-title 居中显示
+// 覆盖范围限定 home 列表和 .single 详情页, 不影响归档/标签等其他页面的同类标题
+// .home[data-home=posts] .summary .single-title,
+// .single > .single-title {
+//   text-align: center;
+// }
 
 // hr: 居中短横线, 颜色跟随主题色
 // 浅色主题 = 酒红, 深色主题 = 蓝
