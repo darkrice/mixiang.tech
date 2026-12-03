@@ -2,3 +2,6 @@
 /public/
 /resources/
 .hugo_build.lock
+# Playwright agent CLI workspace (may contain credentials)
+.playwright-cli/
+.playwright/

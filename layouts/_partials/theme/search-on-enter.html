@@ -1,0 +1,63 @@
+{{- /* LoveIt 搜索默认输入即搜（120ms 防抖）。此补丁改为按回车触发：
+     1. defineProperty 拦截 window.autocomplete 赋值（CDN UMD 加载时触发），
+        theme.js 拿到的是包装函数 —— 与脚本加载顺序无关。
+     2. 包装 datasets 的 source 回调：未 armed 时直接吞掉（不调 callback，
+        库不渲染、theme.js 的 loading 也不闪），输入过程完全静默。
+     3. 回车时 armed 一次，并用「清空→派发 input→恢复值→再派发 input」驱动库的
+        _checkInputValue → queryChanged → dropdown.update(query) → source(query)。
+        恢复值时的 input 事件让库按既有防抖/高亮/渲染路径执行真实搜索。
+     4. 下拉已有建议时按回车：不拦截，放行给库的 enterKeyed（autoselect 选中第一条）。
+     依赖 autocomplete.js 0.38 事件管线，随主题升级需复核。 */ -}}
+<script>
+(function () {
+    'use strict';
+    var _orig;
+    var ready = false;
+    function fireInput(input) {
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    function wrapper(selector, options, datasets) {
+        var ds = Array.isArray(datasets) ? datasets[0] : datasets;
+        var realSource = ds && ds.source;
+        var armed = false;
+        var input = typeof selector === 'string' ? document.querySelector(selector) : selector;
+        if (typeof realSource === 'function' && ds) {
+            ds.source = function (query, callback) {
+                if (!armed) {
+                    /* 静默：吞掉查询并收起旧结果，输入过程无反馈 */
+                    instance.autocomplete && instance.autocomplete.close();
+                    return;
+                }
+                armed = false;
+                realSource(query, callback);
+            };
+        }
+        var instance = _orig.call(this, selector, options, datasets);
+        if (input && typeof realSource === 'function') document.addEventListener('keydown', function (event) {
+            if (event.target !== input) return;
+            if (event.key !== 'Enter' || event.isComposing) return;
+            if (document.querySelector('.suggestion')) return; /* 已有建议：放行给库的 enterKeyed 选中 */
+            var query = input.value;
+            if (!query.trim()) return;
+            event.preventDefault();
+            event.stopPropagation(); /* 捕获阶段拦截，库的 enterKeyed 不处理这次回车 */
+            armed = true;
+            input.value = '';
+            fireInput(input); /* queryChanged('') → 清空下拉 */
+            input.value = query;
+            fireInput(input); /* queryChanged(query) → source → 搜索 */
+        }, true);
+        return instance;
+    }
+    Object.defineProperty(window, 'autocomplete', {
+        configurable: true,
+        get: function () { return ready ? wrapper : undefined; },
+        set: function (lib) {
+            if (typeof lib !== 'function') return;
+            _orig = lib;
+            wrapper.sources = lib.sources;
+            ready = true;
+        }
+    });
+})();
+</script>
