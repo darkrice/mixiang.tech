@@ -145,7 +145,7 @@ enableEmoji = true
     noFavicon = false
     # 更现代的 SVG 网站图标, 可替代旧的 .png 和 .ico 文件
     # 使用自带 prefers-color-scheme 媒体查询的 logo, 随浏览器系统明暗切换
-    svgFavicon = "/images/logo/logo-wordmark-light.svg"
+    svgFavicon = "/images/logo/logo.svg"
     # Android 浏览器主题色
     themeColor = "#ffffff"
     # Safari 图标颜色
@@ -340,7 +340,7 @@ enableEmoji = true
       # 是否显示代码块的复制按钮
       copy = true
       # 默认展开显示的代码行数
-      maxShownLines = 10
+      maxShownLines = 30
       # 读者可以通过代码块标题栏中的按钮切换
       wrap = true
     [params.page.code.render]
