@@ -1,4 +1,9 @@
 name: Deploy Hugo site to Pages
+# Avoid two deploys racing on the same publish branch
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
 
 on:
   push:
@@ -23,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Setup Hugo and Dart Sass
         run: |
           cd /tmp
@@ -51,6 +56,12 @@ jobs:
             grep -m3 -iE "error" /tmp/hugo.log | while IFS= read -r l; do echo "::error::${l:0:400}"; done
             exit 1
           }
+
+      - name: Index search (pagefind)
+        run: |
+          npx --yes pagefind@1.6.0 --site ./public --output-subdir _pagefind
+          test -f public/_pagefind/pagefind.js
+          du -sh public/_pagefind
 
       - name: Deploy to darkrice.github.io (replaces hexo output)
         uses: peaceiris/actions-gh-pages@v4

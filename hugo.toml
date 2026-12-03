@@ -157,7 +157,7 @@ enableEmoji = true
   [params.search]
     enable = true
     # LoveIt 更改 | 0.4.0 搜索引擎的类型 ["lunr", "algolia", "fuse", "pagefind"]
-    type = "lunr"
+    type = "pagefind"
     # 文章内容最长索引长度
     contentLength = 4000
     # 搜索框的占位提示语
@@ -683,7 +683,7 @@ enableEmoji = true
 # 用于 Hugo 输出文档的设置
 [outputs]
   # LoveIt 更改 | 0.2.0
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS"]
   page = ["HTML", "MarkDown"]
   section = ["HTML", "RSS"]
   taxonomy = ["HTML", "RSS"]
