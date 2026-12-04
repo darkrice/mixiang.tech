@@ -21,7 +21,11 @@ $selection-color: rgba(153, 15, 61, 0.25);
 $global-font-family: "Source Han Serif SC", "Noto Serif CJK SC",serif;
 
 // 正文字号: 默认 16px 调大一档
-$global-font-size: 16px;
+$global-font-size: 17px;
 
 // 正文行距: 1.75 (无单位倍数, 随 17px 字号联动; 主题原为固定 1.5rem)
 $global-line-height: 1.75rem;
+
+// 左上角站点标题 (.header-title): 思源宋体, 比默认 1.5rem 小一档
+$header-title-font-family: "Source Han Serif SC", "Noto Serif CJK SC", serif;
+$header-title-font-size: 1.5rem;
