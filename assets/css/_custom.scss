@@ -44,10 +44,11 @@ header {
 
 // 文章标题: 首页摘要卡片与 posts 详情页的 single-title 居中显示
 // 覆盖范围限定 home 列表和 .single 详情页, 不影响归档/标签等其他页面的同类标题
-// .home[data-home=posts] .summary .single-title,
-// .single > .single-title {
-//   text-align: center;
-// }
+.home[data-home=posts] .summary .single-title,
+.single > .single-title {
+  // text-align: center;
+  font-size: 1.75rem;
+}
 
 // hr: 居中短横线, 颜色跟随主题色
 // 浅色主题 = 酒红, 深色主题 = 蓝

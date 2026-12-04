@@ -93,7 +93,7 @@ enableEmoji = true
       # 留空时, 暗色主题继续显示 logo
       logoDark = "/images/logo/logo-wordmark-dark.svg"
       # 标题名称
-      name = "MiXion"
+      name = "觅巷寻踪"
       # 你可以在名称 (允许 HTML 格式) 之前添加其他信息, 例如图标
       pre = ""
       # 你可以在名称 (允许 HTML 格式) 之后添加其他信息, 例如图标
@@ -223,86 +223,19 @@ enableEmoji = true
   [params.social]
     GitHub = "darkrice"
     Linkedin = ""
-    X = "" # LoveIt 新增 | 0.3.1
     Twitter = "" # LoveIt 弃用 | 0.3.1
     Instagram = ""
     Facebook = ""
-    Telegram = ""
-    Medium = ""
     Gitlab = ""
-    Youtubelegacy = ""
-    Youtubecustom = ""
-    Youtubechannel = ""
-    Tumblr = ""
-    Quora = ""
-    Keybase = ""
-    Pinterest = ""
-    Reddit = ""
-    Codepen = ""
-    FreeCodeCamp = ""
-    Bitbucket = ""
-    Stackoverflow = ""
     Weibo = "1430123077"
-    Odnoklassniki = ""
-    VK = ""
-    Flickr = ""
-    Xing = ""
-    Snapchat = ""
-    Soundcloud = ""
-    Spotify = ""
-    Bandcamp = ""
-    Paypal = ""
-    Fivehundredpx = ""
-    Mix = ""
-    Goodreads = ""
-    Lastfm = ""
-    Foursquare = ""
-    Hackernews = ""
-    Kickstarter = ""
-    Patreon = ""
-    Steam = ""
-    Twitch = ""
-    Strava = ""
-    Skype = ""
     Whatsapp = ""
     Zhihu = "mixion.shawn"
     Douban = ""
-    Angellist = ""
-    Slidershare = ""
-    Jsfiddle = ""
-    Deviantart = ""
-    Behance = ""
-    Dribbble = ""
-    Wordpress = ""
-    Vine = ""
-    Googlescholar = ""
-    Researchgate = ""
-    Mastodon = ""
-    Thingiverse = ""
-    Devto = ""
-    Gitea = ""
-    XMPP = ""
     Matrix = ""
     Bilibili = ""
-    Discord = ""
-    DiscordInvite = ""
-    Lichess = ""
-    ORCID = ""
-    Pleroma = ""
-    Kaggle = ""
-    MediaWiki = ""
-    Plume = ""
-    HackTheBox = ""
-    RootMe = ""
-    Malt = "" # LoveIt 新增 | 0.3.0
     TikTok = "" # LoveIt 新增 | 0.3.0
-    TryHackMe = "" # LoveIt 新增 | 0.3.0
-    Codeberg = "" # LoveIt 新增 | 0.3.0
     HuggingFace = "" # LoveIt 新增 | 0.3.1
     Threads = "" # LoveIt 新增 | 0.3.1
-    LeetCode = "" # LoveIt 新增 | 0.3.1
-    LeetCodeCN = ""
-    Bluesky = "" # LoveIt 新增 | 0.3.1
     Email = ""
     Phone = ""
     RSS = "" # LoveIt 新增 | 0.2.0
@@ -316,7 +249,7 @@ enableEmoji = true
     # LoveIt 新增 | 0.2.0 是否使用 twemoji
     twemoji = false
     # 是否使用 lightgallery
-    lightgallery = true
+    lightgallery = false
     # LoveIt 新增 | 0.2.0 是否使用 ruby 扩展语法
     ruby = true
     # LoveIt 新增 | 0.2.0 是否使用 fraction 扩展语法
@@ -385,39 +318,15 @@ enableEmoji = true
     [params.page.share]
       enable = true
       X = false # LoveIt 新增 | 0.3.1
-      Twitter = false # LoveIt 弃用 | 0.3.1
-      Threads = false # LoveIt 新增 | 0.3.1
       Facebook = false
       Linkedin = false
       Whatsapp = false
-      Viber = false
-      Pinterest = false
-      Tumblr = false
-      HackerNews = false
-      Reddit = false
-      VK = false
-      Buffer = false
-      Xing = false
-      Line = false
-      Instapaper = false
-      Pocket = false # LoveIt 删除 | 0.4.1
       Flipboard = false
       Weibo = true
-      Blogger = false
-      Baidu = false # LoveIt 删除 | 0.4.1
-      Odnoklassniki = false
       Evernote = false
-      Skype = false # LoveIt 删除 | 0.4.1
-      Trello = false
-      Diaspora = false # LoveIt 新增 | 0.3.1
-      Mix = false
-      Telegram = false # LoveIt 新增 | 0.3.1
-      Bluesky = false # LoveIt 新增 | 0.4.1
       Email = true # LoveIt 新增 | 0.4.1
       Douban = true # LoveIt 新增 | 0.4.1
-      Qzone = false # LoveIt 新增 | 0.4.1
-      Pinboard = false # LoveIt 新增 | 0.4.1
-      WordPress = false # LoveIt 新增 | 0.4.1
+      Qzone = true # LoveIt 新增 | 0.4.1
     # LoveIt 更改 | 0.2.0 评论系统设置
     [params.page.comment]
       enable = false
@@ -547,14 +456,6 @@ enableEmoji = true
     cursorChar = "|"
     # 打字结束之后光标的持续时间 (单位是毫秒, "-1" 代表无限大)
     duration = -1
-
-  # 网站验证代码，用于 Google/Bing/Yandex/Pinterest/Baidu
-  [params.verification]
-    google = ""
-    bing = ""
-    yandex = ""
-    pinterest = ""
-    baidu = ""
 
   # LoveIt 新增 | 0.4.0 安全配置
   [params.security]
