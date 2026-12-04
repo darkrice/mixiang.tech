@@ -1,0 +1,41 @@
+{{- /* PaperMod 扩展: KaTeX 样式 + mermaid 脚本 + Font Awesome (菜单/admonition 图标)。
+       hasMath 由 render-passthrough 钩子在内容渲染时设置; head 先于 body 渲染,
+       所以这里用 .Content 强制先算内容, Store 值随后可用。 */ -}}
+{{- $content := .Content -}}
+{{- if .Store.Get "hasMath" -}}
+    {{- with resources.Get "lib/katex/katex.min.css" -}}
+        {{- $css := . | minify | fingerprint -}}
+        <link crossorigin="anonymous" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" rel="stylesheet">
+    {{- end -}}
+    {{- range resources.Match "lib/katex/fonts/*" -}}
+        {{- .Publish -}}
+    {{- end -}}
+{{- end -}}
+{{- if findRE `<div class="mermaid"` $content 1 -}}
+    {{- with resources.Get "lib/mermaid/mermaid.min.js" -}}
+        {{- $js := . | minify | fingerprint -}}
+        <script defer src="{{ $js.RelPermalink }}"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                var el = document.documentElement;
+                var dark = el.dataset && el.dataset.theme === 'dark';
+                mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral', securityLevel: 'loose' });
+                Array.prototype.forEach.call(document.getElementsByClassName('mermaid'), function (m, i) {
+                    var def = (m.textContent || '').trim();
+                    if (!def) return;
+                    mermaid.render('mermaid-svg-' + m.id + '-' + i, def).then(function (r) {
+                        m.innerHTML = r.svg;
+                    }).catch(function (e) { console.error(e); });
+                });
+            });
+        </script>
+    {{- end -}}
+{{- end -}}
+{{- /* Font Awesome: 菜单 pre 图标与 admonition 图标 (与 LoveIt 相同的本地副本) */ -}}
+{{- with resources.Get "lib/fontawesome-free/css/all.min.css" -}}
+    {{- $css := . | fingerprint -}}
+    <link crossorigin="anonymous" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" rel="stylesheet">
+    {{- range resources.Match "lib/fontawesome-free/webfonts/*" -}}
+        {{- .Publish -}}
+    {{- end -}}
+{{- end -}}

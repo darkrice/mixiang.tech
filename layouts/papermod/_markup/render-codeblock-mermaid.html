@@ -1,0 +1,3 @@
+{{- /* mermaid 代码块 → 前端渲染容器 (与 LoveIt 行为一致, 供 mermaid.min.js 初始化) */ -}}
+{{- $id := printf "mermaid-%d" .Ordinal -}}
+<div class="mermaid" id="{{ $id }}">{{ .Inner }}</div>

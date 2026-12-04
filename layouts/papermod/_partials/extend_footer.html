@@ -1,0 +1,10 @@
+{{- /* PaperMod 专属 footer 扩展: admonition/details 的折叠交互脚本。
+       PaperMod 无 .details 折叠逻辑 (LoveIt 的 theme.js initDetails 提供此能力)。 */ -}}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.details').forEach(function (d) {
+            var s = d.querySelector('.details-summary');
+            if (s) s.addEventListener('click', function () { d.classList.toggle('open'); });
+        });
+    });
+</script>
