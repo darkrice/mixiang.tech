@@ -6,6 +6,7 @@ categories:
 - 工具
 tags: 
 - Hexo
+summary: "Hexo 默认的示例文章，介绍写作、本地运行、生成静态文件和部署的基本命令，并演示 Mathjax 与本地图片。"
 ---
 
 Welcome to [Hexo](https://hexo.io/)! This is your very first post. Check [documentation](https://hexo.io/docs/) for more info. If you get any problems when using Hexo, you can find the answer in [troubleshooting](https://hexo.io/docs/troubleshooting.html) or you can ask me on [GitHub](https://github.com/hexojs/hexo/issues).
