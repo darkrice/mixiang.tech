@@ -22,8 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.170.1
-      # 站点主题: LoveIt (默认) 或 PaperMod。切换发布主题时改这一个值即可。
-      SITE_THEME: LoveIt
       DEPLOY_REPO: git@github.com:darkrice/darkrice.github.io.git
     steps:
       - name: Checkout
@@ -54,20 +52,12 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          if [[ "$SITE_THEME" == "PaperMod" ]]; then
-            hugo --gc --minify --config hugo.toml,hugo-papermod.toml 2>&1 | tee /tmp/hugo.log | tail -5 || {
-              grep -m3 -iE "error" /tmp/hugo.log | while IFS= read -r l; do echo "::error::${l:0:400}"; done
-              exit 1
-            }
-          else
-            hugo --gc --minify 2>&1 | tee /tmp/hugo.log | tail -5 || {
-              grep -m3 -iE "error" /tmp/hugo.log | while IFS= read -r l; do echo "::error::${l:0:400}"; done
-              exit 1
-            }
-          fi
+          hugo --gc --minify 2>&1 | tee /tmp/hugo.log | tail -5 || {
+            grep -m3 -iE "error" /tmp/hugo.log | while IFS= read -r l; do echo "::error::${l:0:400}"; done
+            exit 1
+          }
 
-      - name: Index search (pagefind, LoveIt only)
-        if: env.SITE_THEME == 'LoveIt'
+      - name: Index search (pagefind)
         run: |
           npx --yes pagefind@1.6.0 --site ./public --output-subdir _pagefind
           test -f public/_pagefind/pagefind.js
