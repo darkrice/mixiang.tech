@@ -192,10 +192,35 @@ html.hextra-toc-hidden body.section-posts.kind-page .hextra-toc {
   display: none;
 }
 
-/* 主题在所有内页都渲染了一个空的左侧边栏（桌面端占 256px），这里统一去掉 */
-body:not(.kind-home) .hextra-max-page-width > aside {
-  display: none;
-  width: 0;
+/* 主题在所有内页都渲染了一个空的左侧边栏（桌面端占 256px），这里统一去掉。
+ * 只在 ≥768px 生效：窄屏下这个 aside 就是汉堡菜单展开的导航抽屉，隐藏它会导致菜单打不开。 */
+@media (min-width: 768px) {
+  body:not(.kind-home) .hextra-max-page-width > aside {
+    display: none;
+    width: 0;
+  }
+}
+
+/* 窄屏汉堡菜单的导航抽屉：固定在整个视口上。
+ * 主题没有给它写 left / right，抽屉会停在它在页面容器里的位置；
+ * 而本站给页面容器加了左右留白（上方 .hextra-max-page-width），
+ * 抽屉会因此右移 24px、右侧被裁掉一截。这里把它钉回视口两边缘。 */
+@media (max-width: 767px) {
+  .hextra-sidebar-container {
+    left: 0;
+    right: 0;
+  }
+}
+
+/* 汉堡菜单开合时导航栏不再左右晃动。
+ * 主题打开菜单时给 body 加 overflow: hidden，滚动条随之消失，页面内容区变宽一个滚动条的宽度；
+ * 导航栏里靠右的搜索和汉堡按钮会因此向右跳一下，关闭时再跳回来。
+ * 手机上滚动条悬浮、不占宽度，所以只在窄窗口里显示经典滚动条时会出现（例如桌面浏览器的分屏视图）。
+ * 给滚动条预留固定宽度后，滚动条消失时内容区宽度不变。 */
+@media (max-width: 767px) {
+  html {
+    scrollbar-gutter: stable;
+  }
 }
 
 /* 列表 / 分类 / 标签 / 关于页没有右侧目录，但主题仍为其保留 256px 占位
