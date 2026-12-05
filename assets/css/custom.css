@@ -31,15 +31,9 @@
  * 代码块使用等宽字体（--hx-font-mono），不受这里影响。
  * 网站不会下载这两种字体：访客电脑上没有安装时，显示为访客系统的默认衬线字体。
  */
-:root {
-  --hx-default-font-family: "Source Han Serif", "Noto Serif", serif;
-  --hx-font-sans: "Source Han Serif", "Noto Serif", serif;
-}
-
 /* ---- 页面两侧最小留白 ----
  * 各容器上限由 hugo.yaml 决定（page.width / navbar.width / footer.width），
- * 但视口小于该值时会贴边。这里保证左右至少各留 3rem，窄屏降为 1.5rem。
- */
+ * 但视口小于该值时会贴边。这里保证左右至少各留 3rem，窄屏（≤639px）降为 1rem。 */
 .hextra-max-page-width {
   max-width: min(var(--hextra-max-page-width), calc(100% - 6rem));
 }
@@ -56,7 +50,21 @@
   .hextra-max-page-width,
   .hextra-max-navbar-width,
   .hextra-max-footer-width {
-    max-width: calc(100% - 3rem);
+    max-width: calc(100% - 2rem);
+  }
+}
+
+/* ---- 窄屏留白：每边合计 16px ----
+ * 页面容器每边 1rem（见上）已用满留白，主题自带的内容内边距
+ * （正文 px-6、导航栏 px-6、页脚 1.5rem）在 ≤639px 降为 0。 */
+@media (max-width: 639px) {
+  body main#content,
+  .hextra-nav-container nav {
+    padding-inline: 0;
+  }
+
+  .hextra-footer .hextra-max-footer-width {
+    padding-inline: 0;
   }
 }
 
