@@ -1,0 +1,77 @@
+{{- /*
+  Mermaid 按需加载（覆盖主题的 scripts/mermaid.html）。
+
+  主题默认做法：构建时从 CDN 下载完整 mermaid（mermaid@latest，约 5.6MB）并打包进站点。
+  访客打开含图表的文章时要下载这 5.6MB（gzip 后 1.6MB），实测页面完全加载约需 69 秒，
+  其间图表位置是空白，看起来像没生效。
+
+  这里改为：页面直接从 CDN 以 ES 模块方式导入 mermaid。入口文件只有约 30KB，
+  用到的图表类型才会按需下载（流程图 / 时序图各几百 KB），几秒内即可显示。
+
+  CDN 与版本在 hugo.yaml 的 params.mermaid 中配置：
+    cdn      jsdelivr 风格的地址，例如 https://registry.npmmirror.com/mermaid
+    version  固定的版本号，避免 @latest 带来的意外变化
+  渲染逻辑与主题一致：仅渲染可见图表、随明暗主题切换重新渲染。
+*/ -}}
+{{- $version := site.Params.mermaid.version | default "11.12.0" -}}
+{{- $cdn := site.Params.mermaid.cdn | default "https://registry.npmmirror.com/mermaid" -}}
+{{- /* npmmirror 的文件路径形如 /mermaid/<version>/files/dist；jsdelivr 形如 /npm/mermaid@<version>/dist */ -}}
+{{- $base := cond (strings.Contains $cdn "npmmirror") (printf "%s/%s/files/dist" $cdn $version) (printf "%s/mermaid@%s/dist" $cdn $version) -}}
+
+<script type="module">
+  const base = "{{ $base }}";
+
+  import(base + "/mermaid.esm.min.mjs")
+    .then((mod) => initMermaid(mod.default))
+    .catch((err) => console.error("mermaid load failed:", err));
+
+  function initMermaid(mermaid) {
+    // Keep a global reference: the theme and some diagrams read window.mermaid
+    window.mermaid = mermaid;
+
+    // Store original mermaid code for each diagram
+    document.querySelectorAll(".mermaid").forEach((el) => {
+      el.dataset.original = el.innerHTML;
+    });
+
+    // Disable auto-start before mermaid's own load handler runs
+    mermaid.initialize({ startOnLoad: false });
+
+    // Render only visible diagrams; hidden ones render truncated
+    let queue = Promise.resolve();
+    const renderVisible = () => {
+      queue = queue.then(() => {
+        const theme = document.documentElement.classList.contains("dark") ? "dark" : "default";
+        mermaid.initialize({ startOnLoad: false, theme: theme });
+        const nodes = Array.from(document.querySelectorAll(".mermaid:not([data-processed])")).filter((el) => el.offsetParent !== null);
+        if (nodes.length) return mermaid.run({ nodes }).catch(console.error);
+      });
+    };
+
+    renderVisible();
+
+    // Render diagrams when revealed (e.g. tab switch, details toggle)
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting && !e.target.dataset.processed)) {
+        renderVisible();
+      }
+    });
+    document.querySelectorAll(".mermaid").forEach((el) => observer.observe(el));
+
+    // Re-render diagrams on theme change
+    let timeout;
+    new MutationObserver(() => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        document.querySelectorAll(".mermaid[data-processed]").forEach((el) => {
+          el.innerHTML = el.dataset.original;
+          el.removeAttribute("data-processed");
+        });
+        renderVisible();
+      }, 150);
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  }
+</script>

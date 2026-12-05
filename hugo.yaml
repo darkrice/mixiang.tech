@@ -153,6 +153,12 @@ params:
   page:
     width: normal             # full | wide | normal
 
+  # Mermaid 图表：页面直接从 CDN 按需加载，不打包进站点（主题默认会打包约 5.6MB）
+  # cdn 用 jsdelivr 风格地址；国内推荐 npmmirror。升级 mermaid 改 version 即可。
+  mermaid:
+    cdn: 'https://registry.npmmirror.com/mermaid'
+    version: '11.12.0'
+
   # 图片点击放大
   imageZoom:
     enable: true
