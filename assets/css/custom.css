@@ -1,0 +1,354 @@
+/* ==============================
+ * Hextra 自定义样式
+ * 主题会自动加载本文件（生产环境合并进 main.css）
+ * ============================== */
+
+/* ---- 主题样式：主色调 ----
+ * 取值: --primary-hue 色相(0–360deg) / --primary-saturation 饱和度 / --primary-lightness 亮度
+ * :root 为浅色模式，.dark 为深色模式
+ * 备选配色（把数值填到下面即可）：
+ *   主题默认蓝   212deg / 100% / 50%   (深色 204deg)
+ *   靛蓝 Indigo  245deg / 90%  / 66%
+ *   青 Teal      175deg / 70%  / 36%
+ *   墨绿 Green   150deg / 60%  / 36%
+ *   琥珀 Amber    38deg  / 92%  / 50%
+ *   玫红 Rose    350deg / 85%  / 55%
+ */
+:root {
+  --primary-hue: 212deg;
+  --primary-saturation: 100%;
+  --primary-lightness: 50%;
+}
+
+/* ---- 全局字体 ----
+ * 正文、标题、导航、按钮、页脚等全部使用衬线字体。
+ *
+ * 要换字体时，下面两行必须改成相同的值，不能让它们互相引用：
+ * 主题把 --hx-default-font-family 定义为 var(--hx-font-sans)，若这里再把
+ * --hx-font-sans 指回 --hx-default-font-family，两个变量会形成循环并一起失效。
+ *   --hx-default-font-family  主题预检样式实际应用到整个页面的变量
+ *   --hx-font-sans            主题的字体变量
+ * 代码块使用等宽字体（--hx-font-mono），不受这里影响。
+ * 网站不会下载这两种字体：访客电脑上没有安装时，显示为访客系统的默认衬线字体。
+ */
+:root {
+  --hx-default-font-family: "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --hx-font-sans: "Source Han Serif SC", "Noto Serif CJK SC", serif;
+}
+
+/* ---- 页面两侧最小留白 ----
+ * 各容器上限由 hugo.yaml 决定（page.width / navbar.width / footer.width），
+ * 但视口小于该值时会贴边。这里保证左右至少各留 3rem，窄屏降为 1.5rem。
+ */
+.hextra-max-page-width {
+  max-width: min(var(--hextra-max-page-width), calc(100% - 6rem));
+}
+
+.hextra-max-navbar-width {
+  max-width: min(var(--hextra-max-navbar-width), calc(100% - 6rem));
+}
+
+.hextra-max-footer-width {
+  max-width: min(var(--hextra-max-footer-width), calc(100% - 6rem));
+}
+
+@media (max-width: 639px) {
+  .hextra-max-page-width,
+  .hextra-max-navbar-width,
+  .hextra-max-footer-width {
+    max-width: calc(100% - 3rem);
+  }
+}
+
+/* ---- 各类页面的内容宽度 ----
+ * body 上的 kind-* / section-* class 由站点覆盖的 layouts/baseof.html 输出。
+ *
+ * 首页保持占满页面容器；其余页面内容区居中，宽度分别设置：
+ * 1) 文章详情页（section-posts 且 kind-page）：正文文字宽度 = 下方变量值 − 96px
+ *    （正文 main 含左右各 48px 内边距）。当前正文 760px；要改正文宽度就改这个变量。
+ *    右侧目录靠页面容器右边缘，正文在其余空间内居中。
+ * 2) 列表页 / 分类 / 标签 / 关于页：内容区 50rem（800px，含左右各 48px 内边距）。
+ *    要调宽窄就改下方 main#content 的 max-width：文字宽度 = 该值 − 96px。
+ *    主题在这些页面仍保留了 256px 的隐藏侧边栏 / 目录占位，这里一并移除。
+ */
+body.section-posts.kind-page {
+  --hextra-max-content-width: calc(760px + 6rem);
+}
+
+body:not(.kind-home):not(.section-posts.kind-page) main#content {
+  max-width: 50rem;
+}
+
+/* 文章详情页：目录靠右边缘，正文在目录左侧的空间内居中（主题默认布局）。
+ * 容器沿用通用的页面宽度（见上方"页面两侧最小留白"），这里不再单独限宽。
+ */
+
+/* ---- 文章详情页：目录开关浮动按钮 ----
+ * 固定在视口右下角的圆形图标按钮，鼠标悬停或键盘聚焦时在左侧展开文字提示。
+ * 只在目录可见的断点（≥1280px）显示；窄屏目录本来就隐藏，按钮没有意义。
+ * 模板：layouts/_partials/custom/page-begin.html
+ */
+.hextra-toc-toggle {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: none;
+  align-items: center;
+  /* 收起时为 44×44 的正圆；展开的间距由提示文字的 margin 提供 */
+  height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.6875rem;
+  border: 1px solid var(--hx-color-gray-200);
+  border-radius: 9999px;
+  background: var(--hx-color-white);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  color: var(--hx-color-gray-500);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (min-width: 1280px) {
+  body.section-posts.kind-page .hextra-toc-toggle {
+    display: inline-flex;
+  }
+}
+
+/* 文字提示默认收起（宽度为 0 且不可见），悬停 / 聚焦时展开 */
+.hextra-toc-toggle-tooltip {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: width 0.2s ease, margin-left 0.2s ease, opacity 0.2s ease;
+}
+
+.hextra-toc-toggle:hover,
+.hextra-toc-toggle:focus-visible {
+  border-color: var(--hx-color-gray-300);
+  background: var(--hx-color-slate-50);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+  color: var(--hx-color-gray-700);
+}
+
+.hextra-toc-toggle:hover .hextra-toc-toggle-tooltip,
+.hextra-toc-toggle:focus-visible .hextra-toc-toggle-tooltip {
+  width: 4em;
+  margin-left: 0.5rem;
+  opacity: 1;
+}
+
+.hextra-toc-toggle:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+.dark .hextra-toc-toggle {
+  border-color: var(--hx-color-neutral-800);
+  background: var(--hx-color-neutral-900);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+  color: var(--hx-color-gray-400);
+}
+
+.dark .hextra-toc-toggle:hover,
+.dark .hextra-toc-toggle:focus-visible {
+  border-color: var(--hx-color-neutral-700);
+  background: var(--hx-color-neutral-800);
+  color: var(--hx-color-gray-200);
+}
+
+.hextra-toc-toggle-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* 根据状态显示其中一个图标和提示：目录显示中 → “隐藏目录” */
+.hextra-toc-toggle-icon-off,
+.hextra-toc-toggle-tooltip[data-off],
+.hextra-toc-hidden .hextra-toc-toggle-icon-on,
+.hextra-toc-hidden .hextra-toc-toggle-tooltip[data-on] {
+  display: none;
+}
+
+.hextra-toc-hidden .hextra-toc-toggle-icon-off,
+.hextra-toc-hidden .hextra-toc-toggle-tooltip[data-off] {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hextra-toc-toggle,
+  .hextra-toc-toggle-tooltip {
+    transition: none;
+  }
+}
+
+/* 读者关闭目录后：目录不再占位，正文在页面容器内居中 */
+html.hextra-toc-hidden body.section-posts.kind-page .hextra-toc {
+  display: none;
+}
+
+/* 主题在所有内页都渲染了一个空的左侧边栏（桌面端占 256px），这里统一去掉 */
+body:not(.kind-home) .hextra-max-page-width > aside {
+  display: none;
+  width: 0;
+}
+
+/* 列表 / 分类 / 标签 / 关于页没有右侧目录，但主题仍为其保留 256px 占位
+ * （≥1280px 视口），导致内容贴左。去掉后内容区才能占满并居中。
+ * 文章详情页的目录是真实内容，不受影响。
+ */
+body.kind-section .hextra-toc,
+body.kind-taxonomy .hextra-toc,
+body.section-about.kind-page .hextra-toc {
+  display: none;
+}
+
+.dark {
+  --primary-hue: 204deg;
+  --primary-saturation: 100%;
+  --primary-lightness: 50%;
+}
+
+/* ---- 首页卡片布局（参考 Hextra 官网 feature-grid）----
+ * 主题布局把正文包在 flex-col items-start 里，子元素会收缩到内容宽度，
+ * 导致 cards 网格只占左侧一小块、分类卡片被挤成 1 列。这里强制铺满。
+ */
+.hextra-cards {
+  width: 100%;
+  /* 3 列等宽填满整行；平板 2 列；手机 1 列 */
+  grid-template-columns: repeat(var(--hextra-cards-grid-cols, 3), minmax(0, 1fr));
+}
+
+@media (max-width: 1023px) {
+  .hextra-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .hextra-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 文章卡片：左侧标题+摘要，右侧封面插图（参考官网 feature-grid 的等高网格） */
+.latest-posts-cards .hextra-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "text image";
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  /* 拉伸到所在网格行的高度，同一行卡片始终等高 */
+  height: 100%;
+}
+
+.latest-posts-cards .hextra-card:hover {
+  transform: translateY(-2px);
+}
+
+.latest-posts-cards .hextra-card-image {
+  grid-area: image;
+  width: 6rem;
+  height: 6rem;
+  object-fit: contain;
+  margin: 0;
+  padding: 0;
+}
+
+/* 文字区：覆盖主题默认的 p-4 / mt-auto，去掉多余内边距 */
+.latest-posts-cards .hextra-card > div {
+  grid-area: text;
+  min-width: 0;
+}
+
+.latest-posts-cards .hextra-card-icon {
+  padding: 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.latest-posts-cards .hextra-card-subtitle {
+  margin-top: 0.375rem;
+  padding: 0;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* 深色模式下封面 SVG（黑色线条）反转 */
+.dark .latest-posts-cards .hextra-card-image {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+@media (max-width: 639px) {
+  .latest-posts-cards .hextra-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "image text";
+  }
+
+  .latest-posts-cards .hextra-card-image {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+/* 分类卡片：与文章卡片同宽，一行排开，内容垂直居中 */
+.hextra-cards:not(.latest-posts-cards) .hextra-card {
+  justify-content: center;
+  height: 100%;
+  border-radius: 1.25rem;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hextra-cards:not(.latest-posts-cards) .hextra-card:hover {
+  transform: translateY(-2px);
+}
+
+.hextra-cards:not(.latest-posts-cards) .hextra-card-icon {
+  font-size: 1.125rem;
+  padding: 1.25rem 1.5rem 0;
+}
+
+.hextra-cards:not(.latest-posts-cards) .hextra-card-subtitle {
+  margin: 0.25rem 0 0;
+  padding: 0 1.5rem 1.25rem;
+}
+
+/* ---- 文章详情页：正文字号、行距和分隔线 ----
+ * 正文字号和行距用下面两个变量控制，改数值即可。
+ * 代码块、表格、提示框内的文字保持主题默认大小，避免代码溢出。
+ */
+body.section-posts.kind-page {
+  --hextra-article-font-size: 17px;
+  --hextra-article-line-height: 1.75rem;
+}
+
+body.section-posts.kind-page .content > p,
+body.section-posts.kind-page .content > ul,
+body.section-posts.kind-page .content > ol {
+  font-size: var(--hextra-article-font-size);
+  line-height: var(--hextra-article-line-height);
+}
+
+/* 列表项继承正文的字号和行距 */
+body.section-posts.kind-page .content > ul > li,
+body.section-posts.kind-page .content > ol > li {
+  font-size: inherit;
+}
+
+/* 分隔线：居中的短横线，颜色跟随主题色（链接使用的同一种颜色） */
+body.section-posts.kind-page .content hr {
+  width: 6rem;
+  height: 3px;
+  margin: 2.5rem auto;
+  border: 0;
+  border-radius: 9999px;
+  background-color: var(--hx-color-primary-600);
+}

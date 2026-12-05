@@ -1,0 +1,3 @@
+# 页脚版权信息：覆盖主题 i18n/zh-cn.yaml 的同名键（支持 Markdown）。年份需手动维护。
+# 站内文章默认按 CC BY-NC-SA 4.0 授权，见 params.license 与 layouts/_partials/custom/content-end.html
+copyright: '© 2020–2026 Mi，采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 许可协议'

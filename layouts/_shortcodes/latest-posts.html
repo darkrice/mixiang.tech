@@ -1,0 +1,20 @@
+{{- /*
+首页“最新文章”：取 /posts 下最新的几篇，渲染成带封面的卡片。
+在 content/_index.md 中调用：{{< latest-posts >}}，可用 count 指定数量。
+摘要规则与文章列表页一致，见 partials/utils/page-description.html。
+*/ -}}
+{{- $count := .Get "count" | default 4 -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $latest := $posts.ByDate.Reverse | first $count -}}
+
+<div class="hextra-cards latest-posts-cards hx:mt-4 hx:gap-4 hx:grid not-prose" style="--hextra-cards-grid-cols: 3;">
+  {{- range $latest }}
+    {{- partial "shortcodes/card.html" (dict
+      "page" .
+      "link" .RelPermalink
+      "title" .Title
+      "image" .Params.featuredImagePreview
+      "subtitle" (partial "utils/page-description.html" . | truncate 60)
+    ) }}
+  {{- end }}
+</div>

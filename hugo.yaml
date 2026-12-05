@@ -1,0 +1,163 @@
+# 站点
+baseURL: 'https://mixiang.tech/'
+title: '觅巷寻踪'
+
+locale: 'zh-CN'
+hasCJKLanguage: true          # 中文摘要按字数截断
+enableRobotsTXT: true
+enableEmoji: true
+enableGitInfo: false
+
+# 主题：git 子模块放在 themes/hextra 时用这一行。
+# 不要再加 module.imports，否则 Hugo 会按 Hugo Module 去找主题并报 "not found"。
+theme: 'hextra'
+
+# 搜索用，需要 extended 版 Hugo
+module:
+  hugoVersion:
+    extended: true
+    min: '0.146.0'
+
+outputs:
+  home: [html]
+  page: [html]
+  section: [html, rss]
+
+# Markdown 渲染
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    renderer:
+      unsafe: true          # 允许文章里的原始 HTML
+    extensions:
+      passthrough:          # 让 $$...$$ 和 $...$ 交给主题的 KaTeX 渲染
+        enable: true
+        delimiters:
+          block: [['\[', '\]'], ['$$', '$$']]
+          inline: [['\(', '\)']]
+
+enableInlineShortcodes: true
+
+# 顶部导航栏
+menu:
+  main:
+    - identifier: posts
+      name: 文章
+      pageRef: /posts
+      weight: 1
+    - identifier: categories
+      name: 分类
+      pageRef: /categories
+      weight: 2
+    - identifier: about
+      name: 关于
+      pageRef: /about
+      weight: 3
+    - name: 搜索
+      weight: 4
+      params:
+        type: search
+    - name: AtomCode
+      weight: 5
+      url: "https://gitcode.com/mixion"
+      params:
+        icon: code
+  # 文档页右侧边栏底部
+  sidebar:
+    - identifier: more
+      name: 更多
+      params:
+        type: separator
+      weight: 1
+    - identifier: about
+      name: 关于
+      pageRef: /about
+      weight: 2
+
+# 主题参数
+params:
+  description: 'Mixion 的博客：记录工业 AI、Harness 工程与机器视觉的学习笔记'
+
+  # 作者（RSS 的 managingEditor / webMaster；版权署名见 i18n/zh-cn.yaml）
+  author:
+    name: 'Mi'
+    email: ''               # 留空则 RSS 不输出 <author>
+
+  # 主题样式：主色调在 assets/css/custom.css 里选（--primary-hue 等变量），
+  # 明暗模式默认值在下面的 theme.default
+
+  # 顶部公告条，不需要就删掉
+  banner:
+    key: 'announcement-1'   # 改 key 可让已关闭的访客重新看到
+    message: '欢迎来到觅巷寻踪{{< icon "cat-title" >}}'
+
+  navbar:
+    displayTitle: true
+    displayLogo: true
+    logo:
+      path: images/logo/logo-wordmark-light.svg       # 相对 static/ 或 assets/
+      dark: images/logo/logo-wordmark-dark.svg  # 深色模式用的 logo
+    width: wide                   # normal | wide
+
+  # light | dark | system
+  theme:
+    default: system
+    displayToggle: true
+
+  # 文章列表（/posts/）
+  blog:
+    list:
+      displayTags: true
+      sortBy: date
+      sortOrder: desc
+      pagerSize: 10            # 每页文章数
+    article:
+      displayPagination: true # 文末上一篇 / 下一篇
+
+  archives:
+    section: posts
+    dateFormat: '01-02'
+
+  displayUpdatedDate: false
+  dateFormat: '2006-01-02'
+
+  # 文章默认许可协议：每篇文章末尾显示声明（模板 layouts/_partials/custom/content-end.html）
+  # 单篇文章要关闭：front matter 写 `license: false`
+  license:
+    enable: true
+    name: '知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议'
+    url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans'
+
+  # 页脚。版权文字取自 i18n/zh-cn.yaml 的 copyright（起始年份 2020，作者见 params.author）
+  footer:
+    enable: true
+    width: wide              # normal | wide | full
+    displayCopyright: true
+    displayPoweredBy: true    # 是否显示 "由 Hextra 驱动"
+
+  # 搜索，主题默认启用 flexsearch
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content          # content | summary | heading | title
+      tokenize: forward
+
+  # 代码块复制按钮
+  highlight:
+    copy:
+      enable: true
+      display: hover          # hover | always
+
+  page:
+    width: normal             # full | wide | normal
+
+  # 图片点击放大
+  imageZoom:
+    enable: true
+
+  # 评论，不需要可整段删除
+  comments:
+    enable: false
+    type: giscus

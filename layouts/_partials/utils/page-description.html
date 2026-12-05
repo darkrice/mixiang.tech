@@ -1,0 +1,41 @@
+{{- /*
+页面描述（覆盖主题同名模板）：文章列表页摘要和 <meta name="description"> 共用。
+
+优先级：
+  1. 文章的 summary（按 Markdown 渲染后去掉标签）
+  2. 自动提取：正文中第一个段落，去掉 HTML 标签，截取前 100 个字符
+  3. Description / 自动摘要 / 站点 description
+*/ -}}
+{{- $desc := "" -}}
+{{- with .Params.summary -}}
+  {{- $desc = . | markdownify | plainify | htmlUnescape | chomp -}}
+{{- else -}}
+  {{- $content := .Content -}}
+  {{- /* 去掉代码块、表格和提示框，避免代码或提示类型名被当成正文 */ -}}
+  {{- $content = replaceRE `(?s)<pre\b.*?</pre>` "" .Content -}}
+  {{- $content = replaceRE `(?s)<table\b.*?</table>` "" $content -}}
+  {{- $content = replaceRE `(?s)<blockquote\b.*?</blockquote>` "" $content -}}
+  {{- $ps := $content | findRE `(?s)<p\b[^>]*>.*?</p>` -}}
+  {{- range $ps }}
+    {{- if and (not $desc) (ne (plainify . | chomp) "") (not (hasPrefix . "<p class=\"hextra-alert-title\"")) }}
+      {{- $desc = . | plainify | htmlUnescape | chomp | truncate 100 -}}
+    {{- end }}
+  {{- end }}
+{{- end -}}
+{{- if not $desc -}}
+  {{- with .Description | plainify | htmlUnescape -}}
+    {{- $desc = . -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $desc -}}
+  {{- if .IsHome -}}
+    {{- with .Site.Params.description | plainify | htmlUnescape -}}
+      {{- $desc = . -}}
+    {{- end -}}
+  {{- else -}}
+    {{- with .Summary | plainify | htmlUnescape | chomp -}}
+      {{- $desc = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $desc -}}

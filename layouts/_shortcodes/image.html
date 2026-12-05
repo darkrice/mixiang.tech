@@ -1,0 +1,25 @@
+{{- /* Origin theme (LoveIt) shortcode, reused under hextra.
+       src: page resource name, or fallback URL path. */ -}}
+{{- $src := .Get "src" -}}
+{{- $caption := .Get "caption" -}}
+{{- $alt := .Get "alt" | default $caption | default "" -}}
+{{- $url := $src -}}
+{{- with .Page.Resources.Get $src -}}
+  {{- $url = .RelPermalink -}}
+{{- end -}}
+{{- $attrs := "" -}}
+{{- with .Get "width" -}}
+  {{- $attrs = printf ` width="%v"` . -}}
+{{- end -}}
+{{- with .Get "height" -}}
+  {{- $attrs = $attrs | printf `%s height="%v"` . -}}
+{{- end -}}
+{{- $img := printf `<img src="%s" alt="%s"%s loading="lazy">` $url ($alt | htmlEscape) $attrs -}}
+{{- with $caption -}}
+<figure>
+  {{- $img | safeHTML }}
+  <figcaption>{{ . }}</figcaption>
+</figure>
+{{- else -}}
+{{- $img | safeHTML }}
+{{- end -}}

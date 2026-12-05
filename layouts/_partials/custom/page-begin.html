@@ -1,0 +1,29 @@
+{{- /*
+  文章详情页：目录开关浮动按钮。
+
+  固定在视口右下角的圆形图标按钮，读者可手动显示 / 隐藏右侧目录，
+  选择保存在浏览器 localStorage（键名 hextra-toc-hidden）。
+  只在目录本身可见的断点（≥1280px）显示；窄屏目录本来就隐藏，按钮没有意义。
+  配套实现：
+    - assets/js/head/toc-toggle.js   页面渲染前给 <html> 打标记，避免刷新时闪烁
+    - assets/js/core/toc-toggle.js   点击切换
+    - assets/css/custom.css          按钮样式 + .hextra-toc-hidden 时的布局
+  两个脚本会被主题自动合并进它的脚本包，无需手动引入。
+*/ -}}
+{{- $headings := index (partial "utils/headings.html" .) "headings" -}}
+{{- if and (eq .Kind "page") (eq .Section "posts") (ne .Params.toc false) $headings -}}
+  <button
+    type="button"
+    id="hextra-toc-toggle"
+    class="hextra-toc-toggle"
+    aria-controls="hextra-toc"
+    aria-pressed="false"
+    aria-label="显示 / 隐藏目录"
+    title="显示 / 隐藏目录"
+  >
+    {{- partial "utils/icon.html" (dict "name" "view-list" "attributes" "class=\"hextra-toc-toggle-icon hextra-toc-toggle-icon-on\" height=20 width=20") -}}
+    {{- partial "utils/icon.html" (dict "name" "chevron-double-right" "attributes" "class=\"hextra-toc-toggle-icon hextra-toc-toggle-icon-off\" height=20 width=20") -}}
+    <span class="hextra-toc-toggle-tooltip" data-on>隐藏目录</span>
+    <span class="hextra-toc-toggle-tooltip" data-off>显示目录</span>
+  </button>
+{{- end -}}
