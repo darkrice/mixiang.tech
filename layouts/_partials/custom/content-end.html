@@ -1,5 +1,5 @@
 {{- /*
-  正文末尾：posts 下的文章默认附加知识共享（CC BY-NC-SA 4.0）许可声明。
+  正文末尾：posts 下的文章默认附加知识共享（CC BY 4.0）许可声明。
 
   开关：
     - 站点级：params.license.enable（hugo.yaml）
@@ -12,12 +12,9 @@
   {{- $deed := $license.url -}}
   <div class="hextra-license hx:mt-8 hx:border-t hx:border-gray-200 hx:pt-6 hx:text-xs hx:text-gray-500 hx:dark:border-neutral-800 hx:dark:text-gray-400">
     <p class="hx:mb-2">
-      本文由 {{ $author }} 创作，采用
-      <a href="{{ $deed }}" target="_blank" rel="license noopener noreferrer" class="hx:underline">{{ $license.name }}</a>
-      许可协议。转载请署名并附上本文链接；非商业用途；演绎作品须采用相同协议。
-    </p>
-    <p class="hx:mb-0">
-      <a href="{{ $deed }}" target="_blank" rel="license noopener noreferrer" class="hx:underline">CC BY-NC-SA 4.0</a>
+      本文由 {{ $author }} 创作
+      ·
+      <a href="{{ $deed }}" target="_blank" rel="license noopener noreferrer" class="hx:underline">{{ $license.short }}</a>
       ·
       <a href="{{ .Permalink }}" class="hx:underline">{{ .Permalink }}</a>
     </p>

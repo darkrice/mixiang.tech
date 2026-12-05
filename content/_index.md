@@ -5,13 +5,13 @@ layout: hextra-home
 
 <div class="hx:mt-6 hx:mb-6">
 {{< hextra/hero-headline >}}
-  觅巷寻踪
+  MiXion{{< icon "cat-title" >}}
 {{< /hextra/hero-headline >}}
 </div>
 
 <div class="hx:mb-12">
 {{< hextra/hero-subtitle >}}
-  Keep thinking and Keep writing.|
+  Keep thinking and Keep writing.
 {{< /hextra/hero-subtitle >}}
 </div>
 
@@ -20,11 +20,11 @@ layout: hextra-home
 <!-- {{< hextra/hero-button text="关于本站" link="about" >}} -->
 </div>
 
-{{< hextra/hero-section heading="h2" >}}最新文章{{< /hextra/hero-section >}}
+{{< hextra/hero-section heading="h3" >}}最新文章{{< /hextra/hero-section >}}
 
 {{< latest-posts count=6 >}}
 
-{{< hextra/hero-section heading="h2" >}}分类{{< /hextra/hero-section >}}
+{{< hextra/hero-section heading="h3" >}}分类{{< /hextra/hero-section >}}
 
 {{< cards >}}
   {{< card link="/categories/" title="全部分类" icon="collection" subtitle="按分类浏览所有文章" >}}

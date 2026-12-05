@@ -126,8 +126,9 @@ params:
   # 单篇文章要关闭：front matter 写 `license: false`
   license:
     enable: true
-    name: '知识共享署名-非商业性使用-相同方式共享 4.0 国际许可协议'
-    url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans'
+    name: 'CC BY 4.0'
+    short: 'CC BY 4.0'
+    url: 'https://creativecommons.org/licenses/by/4.0/deed.zh-hans'
 
   # 页脚。版权文字取自 i18n/zh-cn.yaml 的 copyright（起始年份 2020，作者见 params.author）
   footer:

@@ -32,8 +32,8 @@
  * 网站不会下载这两种字体：访客电脑上没有安装时，显示为访客系统的默认衬线字体。
  */
 :root {
-  --hx-default-font-family: "Source Han Serif SC", "Noto Serif CJK SC", serif;
-  --hx-font-sans: "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --hx-default-font-family: "Source Han Serif", "Noto Serif", serif;
+  --hx-font-sans: "Source Han Serif", "Noto Serif", serif;
 }
 
 /* ---- 页面两侧最小留白 ----
@@ -346,9 +346,50 @@ body.section-posts.kind-page .content > ol > li {
 /* 分隔线：居中的短横线，颜色跟随主题色（链接使用的同一种颜色） */
 body.section-posts.kind-page .content hr {
   width: 6rem;
-  height: 3px;
+  height: 4px;
   margin: 2.5rem auto;
   border: 0;
   border-radius: 9999px;
   background-color: var(--hx-color-primary-600);
+}
+
+/* ---- 导航菜单与标题字号 ----
+ * 主题默认：导航栏链接 / 下拉菜单 / 移动端侧边栏 14px (text-sm)，站点标题与正文行高一致。
+ * 下面统一放大一级；要再调，改各规则的 font-size 即可。
+ */
+
+/* 顶部导航栏：站点标题与菜单链接 */
+.hextra-nav-container .hextra-max-navbar-width > a > span,
+.hextra-nav-container .hextra-nav-menu-toggle,
+.hextra-nav-container nav > a:not([class*="hx:font-extrabold"]) {
+  font-size: 1.025rem;
+}
+
+/* 顶部导航栏：下拉菜单里的子项 */
+.hextra-nav-container .hextra-nav-menu-items,
+.hextra-nav-container .hextra-nav-menu-items a {
+  font-size: 1rem;
+}
+
+/* 移动端侧边栏菜单（汉堡菜单展开后的列表） */
+.hextra-sidebar-container .hextra-sidebar-item a,
+.hextra-sidebar-container li > span {
+  font-size: 1.025rem;
+}
+
+/* 正文标题：在主题默认（h1 36px / h2 30px / h3 24px）基础上各放大一级
+ * h4–h6 与正文差距小，保持主题默认。
+ * 主题规则是 .content :where(h1)，特异性低；这里用 :where 包住标题选择器保持同等特异性，
+ * 并写在后面，因此能稳定覆盖。
+ */
+:where(body.section-posts.kind-page) .content :where(h1) {
+  font-size: 1.75rem;
+}
+
+:where(body.section-posts.kind-page) .content :where(h2) {
+  font-size: 1.625rem;
+}
+
+:where(body.section-posts.kind-page) .content :where(h3) {
+  font-size: 1.5rem;
 }
