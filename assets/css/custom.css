@@ -392,11 +392,11 @@ body.section-posts.kind-page .content hr {
  */
 
 /* 顶部导航栏：站点标题与菜单链接 */
-.hextra-nav-container .hextra-max-navbar-width > a > span,
+/* .hextra-nav-container .hextra-max-navbar-width > a > span,
 .hextra-nav-container .hextra-nav-menu-toggle,
 .hextra-nav-container nav > a:not([class*="hx:font-extrabold"]) {
   font-size: 1.025rem;
-}
+} */
 
 /* 顶部导航栏：下拉菜单里的子项 */
 .hextra-nav-container .hextra-nav-menu-items,

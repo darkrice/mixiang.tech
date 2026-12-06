@@ -46,14 +46,20 @@ menu:
       name: 文章
       pageRef: /posts
       weight: 1
+      # params:
+      #   icon: newspaper
     - identifier: categories
       name: 分类
       pageRef: /categories
       weight: 2
+      # params:
+      #   icon: collection
     - identifier: about
       name: 关于
       pageRef: /about
       weight: 3
+      # params:
+      #   icon: user
     - name: 搜索
       weight: 4
       params:
@@ -62,7 +68,7 @@ menu:
       weight: 5
       url: "https://gitcode.com/mixion"
       params:
-        icon: code
+        icon: atomcode
   # 文档页右侧边栏底部
   sidebar:
     - identifier: more
@@ -158,7 +164,7 @@ params:
   # cdn 用 jsdelivr 风格地址；国内推荐 npmmirror。升级 mermaid 改 version 即可。
   mermaid:
     cdn: 'https://registry.npmmirror.com/mermaid'
-    version: '11.12.0'
+    version: '11.17.2'
 
   # 图片点击放大
   imageZoom:
