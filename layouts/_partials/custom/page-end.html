@@ -1,0 +1,20 @@
+{{- /*
+  页面末尾：正文底部的上一篇 / 下一篇导航。
+
+  主题只在 docs / blog 两种文章布局里渲染这个导航；本站文章用的是主题默认的 single 布局，
+  所以借主题预留的 page-end 钩子补上，并复用主题的 components/pager.html。
+  开关与主题文档一致（hugo.yaml）：
+    - params.page.displayPagination            文档页面
+    - params.blog.article.displayPagination    posts 下的博客文章
+  单篇文章可用 front matter 的 prev / next / reversePagination 覆盖，含义见主题文档。
+*/ -}}
+{{- if eq .Kind "page" -}}
+  {{- $enable := site.Params.page.displayPagination | default true -}}
+  {{- if eq .Section "posts" -}}
+    {{- $enable = site.Params.blog.article.displayPagination | default true -}}
+  {{- end -}}
+  {{- if $enable -}}
+    {{- .Store.Set "reversePagination" (.Params.reversePagination | default true) -}}
+    {{- partial "components/pager.html" . -}}
+  {{- end -}}
+{{- end -}}

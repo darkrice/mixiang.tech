@@ -104,6 +104,7 @@ params:
     logo:
       path: images/logo/logo-wordmark-light.svg       # 相对 static/ 或 assets/
       dark: images/logo/logo-wordmark-dark.svg  # 深色模式用的 logo
+      width: 32
     width: wide                   # normal | wide
 
   # light | dark | system
@@ -158,6 +159,7 @@ params:
       display: hover          # hover | always
 
   page:
+    displayPagination: true   # 文档页面
     width: normal             # full | wide | normal
 
   # Mermaid 图表：页面直接从 CDN 按需加载，不打包进站点（主题默认会打包约 5.6MB）

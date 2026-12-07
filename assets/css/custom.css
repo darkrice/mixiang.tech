@@ -426,3 +426,19 @@ body.section-posts.kind-page .content hr {
 :where(body.section-posts.kind-page) .content :where(h3) {
   font-size: 1.5rem;
 }
+
+/* 页面副标题（front matter 的 subtitle，见 layouts/single.html）
+ * 主题的 Tailwind CSS 是预编译的，没有 mt-3 这类间距类，所以间距写在这里。
+ */
+/* 标题与副标题之间的间距，以及两者各自换行时的行高 */
+main#content > h1 {
+  margin-bottom: 0.25rem;
+  /* line-height: 1.25; */
+}
+
+.hextra-page-subtitle {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+  font-style: italic;
+  /* line-height: 1.25; */
+}
