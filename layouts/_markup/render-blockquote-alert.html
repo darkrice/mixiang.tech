@@ -1,0 +1,8 @@
+{{- /*
+  GitHub 风格提示框（> [!TYPE]）的渲染入口，覆盖主题的同名文件。
+
+  主题只允许 note / tip / important / warning / caution 五种类型，
+  这里去掉类型检查，让站点自定义的类型（引用 quote、总结 summary）也能渲染。
+  类型对应的图标、标题在 components/github-style-alert.html，配色在 assets/css/custom.css。
+*/ -}}
+{{- partial "components/github-style-alert.html" (dict "content" .Text "alertType" .AlertType "alertTitle" .AlertTitle "alertSign" .AlertSign) -}}

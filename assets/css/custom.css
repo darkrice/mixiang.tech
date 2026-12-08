@@ -31,6 +31,11 @@
  * 代码块使用等宽字体（--hx-font-mono），不受这里影响。
  * 网站不会下载这两种字体：访客电脑上没有安装时，显示为访客系统的默认衬线字体。
  */
+
+ /* .content {
+  font-family: serif;
+} */
+
 /* ---- 页面两侧最小留白 ----
  * 各容器上限由 hugo.yaml 决定（page.width / navbar.width / footer.width），
  * 但视口小于该值时会贴边。这里保证左右至少各留 3rem，窄屏（≤639px）降为 1rem。 */
@@ -433,12 +438,42 @@ body.section-posts.kind-page .content hr {
 /* 标题与副标题之间的间距，以及两者各自换行时的行高 */
 main#content > h1 {
   margin-bottom: 0.25rem;
-  /* line-height: 1.25; */
 }
 
 .hextra-page-subtitle {
   margin-top: 0.5rem;
   font-size: 1.25rem;
   font-style: italic;
-  /* line-height: 1.25; */
+}
+
+/* GitHub 风格提示框（> [!TYPE]）的站点自定义类型，图标和标题见
+ * layouts/_partials/components/github-style-alert.html。
+ * 主题的提示框样式是预编译的，新类型的配色只能写在这里；
+ * 写法与主题一致：边框 / 背景 / 文字色，深色模式用 :where(.dark, .dark *)。
+ */
+
+/* 引用：灰色 */
+.hextra-alert[data-alert="quote"] {
+  border-color: var(--hx-color-gray-200);
+  background-color: var(--hx-color-gray-100);
+  color: var(--hx-color-gray-800);
+}
+
+.hextra-alert[data-alert="quote"]:where(.dark, .dark *) {
+  border-color: color-mix(in oklab, var(--hx-color-gray-200) 30%, transparent);
+  background-color: color-mix(in oklab, var(--hx-color-gray-900) 30%, transparent);
+  color: var(--hx-color-gray-200);
+}
+
+/* 总结：青色（主题没有定义青色变量，所以直接写 oklch 值） */
+.hextra-alert[data-alert="example"] {
+  border-color: oklch(91.4% 0.097 194.7);
+  background-color: oklch(95.8% 0.084 197.7);
+  color: oklch(35.9% 0.091 202.8);
+}
+
+.hextra-alert[data-alert="example"]:where(.dark, .dark *) {
+  border-color: color-mix(in oklab, oklch(91.4% 0.097 194.7) 30%, transparent);
+  background-color: color-mix(in oklab, oklch(35.9% 0.091 202.8) 30%, transparent);
+  color: oklch(91.4% 0.097 194.7);
 }

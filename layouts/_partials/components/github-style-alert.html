@@ -1,0 +1,54 @@
+{{- /* 覆盖主题的同名组件：在主题的 5 种类型之外，增加站点自定义类型。
+     配色在 assets/css/custom.css（.hextra-alert[data-alert="..."]）。
+     新增类型：在下面的 $icons 和 $titles 里各加一行，再在 custom.css 里加配色。 */ -}}
+{{- $content := .content -}}
+{{- $alertType := .alertType -}}
+{{- $alertTitle := .alertTitle -}}
+{{- $alertSign := .alertSign -}}
+
+{{- $icons := dict
+  "note" "information-circle"
+  "tip" "light-bulb"
+  "important" "information-circle"
+  "warning" "exclamation"
+  "caution" "exclamation-circle"
+  "quote" "chat-alt-2"
+  "example" "sparkles"
+-}}
+{{- $icon := or (index $icons $alertType) "light-bulb" -}}
+
+{{- /* 站点自定义类型的默认标题（主题内置类型用主题的 i18n 标题） */ -}}
+{{- $titles := dict
+  "quote" "引用"
+  "example" "样例"
+-}}
+{{- $title := or $alertTitle (i18n $alertType) (index $titles $alertType) (title $alertType) -}}
+
+<div
+  {{ with $alertType }}data-alert="{{ . }}" {{ end -}}
+  {{ with $alertSign }}data-alert-fold="{{ . }}" {{ end -}}
+  class="hextra-alert"
+>
+  {{- with $alertSign }}
+  <button type="button" class="hextra-alert-toggle" aria-expanded="{{ if eq . "+" }}true{{ else }}false{{ end }}">
+    <span class="hextra-alert-title">
+      {{- partial "utils/icon.html" (dict "name" $icon "attributes" `height=16px class="hextra-alert-icon"`) -}}
+      <span class="hextra-alert-title-text">{{- $title -}}</span>
+    </span>
+    {{- partial "utils/icon.html" (dict "name" "chevron-right" "attributes" `class="hextra-alert-chevron" focusable="false"`) -}}
+  </button>
+  {{- else }}
+  <p class="hextra-alert-title">
+    {{- partial "utils/icon.html" (dict "name" $icon "attributes" `height=16px class="hextra-alert-icon"`) -}}
+    <span class="hextra-alert-title-text">{{- $title -}}</span>
+  </p>
+  {{- end }}
+
+  <div class="hextra-alert-content">
+    {{- with $alertSign -}}
+      <div class="hextra-alert-content-inner">{{ $content }}</div>
+    {{- else -}}
+      {{ $content }}
+    {{- end -}}
+  </div>
+</div>
