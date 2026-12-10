@@ -1,6 +1,6 @@
 ---
-title: "关于"
-subtitle: "觅巷寻踪"
+title: "About"
+subtitle: ""
 hiddenFromHomePage: true
 hiddenFromSearch: true
 ---
